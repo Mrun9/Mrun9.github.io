@@ -416,19 +416,19 @@ function About() {
 function SkillsSnapshot() {
   const focusAreas = [
     {
-      title: "Language intelligence",
-      description: "Designing LLM, RAG, and NLP systems that can reason across text, tools, and context.",
-      tags: ["LLMs", "RAG", "Transformers", "NLP"],
+      title: "Agentic & language intelligence",
+      description: "Designing LangChain, ReAct/LATS/Reflexion, RAG, and VLM systems that reason across tools, evidence, and multimodal context.",
+      tags: ["LangChain", "VLMs & LoRA", "RAG", "Agentic AI"],
     },
     {
       title: "Trustworthy behavior",
-      description: "Evaluating explanations, guardrails, hallucinations, and adversarial behavior before deployment.",
-      tags: ["Explainable AI", "Chain-of-thought", "Data Visualization"],
+      description: "Evaluating explanations, guardrails, hallucinations, de-identification, and adversarial robustness before deployment.",
+      tags: ["Explainable AI", "Guardrails", "FAISS", "DoRA / Eval"],
     },
     {
-      title: "Applied AI systems",
-      description: "Turning model ideas into observable products, APIs, and workflows that hold up in use.",
-      tags: ["PyTorch", "Docker", "REST APIs", "Prometheus"],
+      title: "Edge & applied AI systems",
+      description: "Deploying low-latency models on NVIDIA Jetson, HiPerGator GPUs, and interactive 3D/web platforms with full observability.",
+      tags: ["PyTorch", "Jetson & Nemotron", "Docker", "Three.js"],
     },
   ];
 
@@ -569,9 +569,16 @@ function ProjectCard({ project, index }) {
         ))}
       </div>
       <div className="project-links">
-        <a className="text-link hover-grow" href={project.github} rel="noreferrer" target="_blank">
-          GitHub <ArrowUpRight size={16} />
-        </a>
+        {project.github ? (
+          <a className="text-link hover-grow" href={project.github} rel="noreferrer" target="_blank">
+            {project.edgeGithub ? "Core Repo" : "GitHub"} <ArrowUpRight size={16} />
+          </a>
+        ) : null}
+        {project.edgeGithub ? (
+          <a className="text-link hover-grow" href={project.edgeGithub} rel="noreferrer" target="_blank">
+            Jetson Edge <ArrowUpRight size={16} />
+          </a>
+        ) : null}
         {project.demo ? (
           <a className="text-link hover-grow" href={project.demo} rel="noreferrer" target="_blank">
             Demo <ArrowUpRight size={16} />
@@ -710,8 +717,8 @@ function HackathonsPage({ navigateTo }) {
         </h1>
         <p>
           A reverse-chronological timeline of hackathons and research competitions,
-          from medical data analysis to dark web enumeration, assistive technology,
-          forecasting, and IoT systems.
+          from medical imaging VLMs and AI learning platforms to medical data analysis,
+          dark web enumeration, assistive technology, forecasting, and IoT systems.
         </p>
       </div>
       <div className="hackathon-list">
@@ -945,7 +952,19 @@ function PublicationAuthors({ authors = [] }) {
 }
 
 function CVPage() {
-  const selectedProjects = projects.filter((project) => project.featured).concat(projects.slice(3, 5));
+  const cvTitles = [
+    "Co-Wingman - Edge AI & Real-Time Speech Anxiety Detection",
+    "Hurricane Ian Flood Assessment Agent",
+    "Adversarial Jailbreak Detection System for LLMs",
+    "PRISM - Product Risk Identification & Simulation Agent",
+    "Medical Image Classification Using BiomedCLIP",
+    "HushGrid - 3D AeroAcoustic Data Center Digital Twin",
+    "FeedForward - AI Educational Discovery Platform",
+    "RAMPART - Renewable Advection Mesh for Power Alert & Ramp Tracking",
+  ];
+  const selectedProjects = cvTitles
+    .map((title) => projects.find((project) => project.title === title))
+    .filter(Boolean);
 
   return (
     <div className="cv-page">
@@ -1041,7 +1060,25 @@ function CVPage() {
               <article className="cv-project" key={project.title}>
                 <div className="cv-project__heading">
                   <h3>{project.title}</h3>
-                  <a href={project.github} rel="noreferrer" target="_blank">Code <ArrowUpRight size={13} /></a>
+                  {(project.github || project.edgeGithub || project.demo) ? (
+                    <div className="cv-project__links">
+                      {project.github ? (
+                        <a href={project.github} rel="noreferrer" target="_blank">
+                          {project.edgeGithub ? "Core" : "Code"} <ArrowUpRight size={13} />
+                        </a>
+                      ) : null}
+                      {project.edgeGithub ? (
+                        <a href={project.edgeGithub} rel="noreferrer" target="_blank">
+                          Jetson <ArrowUpRight size={13} />
+                        </a>
+                      ) : null}
+                      {project.demo ? (
+                        <a href={project.demo} rel="noreferrer" target="_blank">
+                          Demo <ArrowUpRight size={13} />
+                        </a>
+                      ) : null}
+                    </div>
+                  ) : null}
                 </div>
                 <p>{project.bullets[0]}</p>
                 <div className="cv-project__tags">{project.tags.slice(0, 5).join(" · ")}</div>

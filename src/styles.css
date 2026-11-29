@@ -1665,6 +1665,13 @@ h3 {
   justify-content: space-between;
 }
 
+.cv-project__links {
+  align-items: center;
+  display: flex;
+  flex: 0 0 auto;
+  gap: 10px;
+}
+
 .cv-project h3 {
   font-size: 1rem;
   margin-bottom: 10px;
