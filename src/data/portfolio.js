@@ -364,7 +364,6 @@ export const projects = [
       "Verified end-to-end reliability using Playwright map checks, pytest API tests, and strict TypeScript schema validation.",
     ],
     tags: ["React", "TypeScript", "FastAPI", "React Flow", "Gemma 4", "Ollama"],
-    interactiveDemo: "feedforward",
     github: "https://github.com/FeedForward-DevFest/feedforward",
     featured: true,
   },
@@ -381,7 +380,6 @@ export const projects = [
       "Achieved 99.4% validation accuracy and 93% unseen test accuracy across 5-fold stratified cross-validation on UF HiPerGator GPUs in a 2-day sprint.",
     ],
     tags: ["PyTorch", "BiomedCLIP", "LoRA / DoRA", "Vision Transformers", "HiPerGator GPUs"],
-    interactiveDemo: "biomedclip",
   },
   {
     title: "Hurricane Ian Flood Assessment Agent",
@@ -396,7 +394,6 @@ export const projects = [
       "Flagged the 7.257 ft Fort Myers gauge (8725520) peak against 3 NOAA flood thresholds inside a 4-view Streamlit app (chat, KPIs, Lee County map, redacted logs).",
     ],
     tags: ["LangChain", "Mistral Small 3.1", "Streamlit", "NOAA / USGS APIs", "Python"],
-    interactiveDemo: "hurricane-ian-flood",
     github: "https://github.com/Mrun9/hurricane-ian-flood-assessment-agent",
     demo: "https://youtube.com/shorts/UHaUihtzUL0",
   },
@@ -445,7 +442,6 @@ export const projects = [
       "Added explainable local outfit recommendations and worn-history tracking, verified with Vitest and synthetic mirror-geometry tests.",
     ],
     tags: ["React", "TypeScript", "MediaPipe", "IndexedDB", "Computer Vision"],
-    interactiveDemo: "closettwin",
   },
   {
     title: "GeoAI-Act 2.0 — Multi-Agent Mobility Copilot",
@@ -460,7 +456,6 @@ export const projects = [
       "Minimized user prompts to ambiguous multi-tenant plazas while persisting personal commute routines in a <2 KB JSON habit graph.",
     ],
     tags: ["Python", "Multi-Agent Systems", "GeoAI", "OpenStreetMap", "Spatial AI"],
-    interactiveDemo: "geoai-act",
   },
   {
     title: "AutoGen Research Paper Scout & Reviewer",
@@ -475,7 +470,6 @@ export const projects = [
       "Generated structured Markdown comparison tables detailing methodology pros/cons alongside verified abstracts and direct arXiv PDF links.",
     ],
     tags: ["Python", "Microsoft AutoGen", "arXiv API", "Multi-Agent Systems", "Ollama / Gemini"],
-    interactiveDemo: "autogen-scout",
   },
   {
     title: "Currency Exchange Rate Prediction via Sentiment Analysis",
