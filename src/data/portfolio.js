@@ -9,12 +9,13 @@ export const navItems = [
 
 export const profile = {
   name: "Mrunal Vibhute",
-  location: "Gainesville, FL",
+  location: "Gainesville, FL · Open to Relocate",
+  availability: "M.S. AI Systems, UF (May 2027) · Seeking Full-Time FDE, SWE, ML & AI Roles",
   roleWords: [
-    "AI/ML Researcher",
+    "Forward Deployed Engineer",
     "Software Engineer",
-    "NLP Enthusiast",
-    "Published Author",
+    "ML Engineer",
+    "AI Systems Engineer",
   ],
   email: "mvibhute@ufl.edu",
   github: "https://github.com/Mrun9/",
@@ -27,68 +28,93 @@ export const profile = {
 };
 
 export const stats = [
-  { value: "5", label: "Publications" },
-  { value: "7", label: "Citations" },
-  { value: "20+", label: "Projects" },
+  { value: "4", label: "Industry & Research Roles" },
+  { value: "5", label: "Published Papers" },
+  { value: "4×", label: "Hackathon Winner" },
+  { value: "3.89", label: "M.S. GPA / 4.0" },
+];
+
+export const roleTracks = [
+  {
+    id: "FDE",
+    title: "Forward Deployed Engineer (FDE)",
+    summary:
+      "Turn messy customer problems into working AI products fast—integrating APIs, guardrails, eval dashboards, and human-review workflows end to end.",
+  },
+  {
+    id: "SWE",
+    title: "Software Engineer (SWE)",
+    summary:
+      "Ship tested full-stack web apps, TypeScript/React interfaces, FastAPI/Express backends, SQLite/DuckDB/MongoDB data layers, and Dockerized services.",
+  },
+  {
+    id: "ML",
+    title: "Machine Learning Engineer (ML)",
+    summary:
+      "Train, fine-tune, quantize, and benchmark PyTorch, Vision-Language (BiomedCLIP), GNN, and time-series models on NVIDIA A100 clusters and edge Jetson GPUs.",
+  },
+  {
+    id: "AI",
+    title: "AI & Agentic Systems Engineer (AI)",
+    summary:
+      "Build multi-agent pipelines (LangGraph, AutoGen, ReAct/LATS) with strict JSON schemas, deterministic fact checking, and live LLM-as-a-Judge observability.",
+  },
 ];
 
 export const skills = [
   {
     title: "Languages",
-    items: ["Python", "C++", "Java", "JavaScript", "TypeScript", "SQL", "R"],
+    items: ["Python", "TypeScript", "JavaScript", "C++", "Java", "SQL", "R"],
   },
   {
-    title: "ML / AI Concepts",
+    title: "AI & Agentic Systems",
     items: [
-      "LLMs & VLMs",
-      "Agentic AI (ReAct, LATS)",
-      "RAG",
-      "LoRA / DoRA Fine-Tuning",
-      "Transformers",
-      "CNN / LSTM",
-      "Time-Series Forecasting",
-      "Explainable AI (SHAP, LIME)",
-      "Guardrails",
-      "Edge AI",
-      "Graph Neural Networks",
-      "Quantization (AWQ, GPTQ)",
+      "LLMs & VLMs (BiomedCLIP, Gemini, Nemotron)",
+      "LangGraph & LangChain",
+      "AutoGen",
+      "ReAct / LATS / Reflexion",
+      "RAG & FAISS",
+      "LLM-as-a-Judge & Guardrails",
+      "Structured JSON Outputs",
     ],
   },
   {
-    title: "Libraries & Frameworks",
+    title: "Machine Learning & CV",
     items: [
       "PyTorch",
-      "TensorFlow",
-      "Hugging Face",
-      "LangChain",
-      "AutoGen",
-      "BiomedCLIP",
-      "Whisper / NeMo",
-      "FAISS",
-      "OpenCV",
-      "MediaPipe",
-      "Scikit-learn",
-      "Pydantic",
+      "LoRA / DoRA Fine-Tuning",
+      "Quantization (INT4, FP8, AWQ, GPTQ)",
+      "Graph Neural Networks",
+      "Time-Series Forecasting",
+      "OpenCV & MediaPipe",
+      "Whisper / NeMo ASR & Kokoro TTS",
+      "SHAP & LIME",
     ],
   },
   {
-    title: "Systems & Deployment",
+    title: "Full-Stack & Systems",
     items: [
-      "Docker",
-      "Kubernetes",
-      "FastAPI",
-      "NVIDIA Jetson",
-      "HiPerGator (SLURM)",
-      "Prometheus",
-      "Grafana",
-      "REST APIs",
-      "Streamlit",
-      "Three.js",
+      "React & React Three Fiber (Three.js)",
+      "FastAPI & Flask",
+      "Node.js & Express",
+      "Docker & Cloud Run",
+      "DuckDB, MongoDB, Redis, SQLite FTS5",
+      "HiPerGator (SLURM / A100)",
+      "NVIDIA Jetson Orin Nano",
+      "Prometheus & Grafana",
     ],
   },
   {
-    title: "Tools & Cloud",
-    items: ["GitHub", "Linux", "AWS", "GCP", "Azure", "Firebase", "SQLite / FTS5"],
+    title: "Cloud & Engineering",
+    items: [
+      "Azure (Azure OpenAI)",
+      "AWS",
+      "GCP",
+      "Firebase",
+      "Git & GitHub Actions",
+      "Pytest, Vitest & Playwright",
+      "Linux & Nginx",
+    ],
   },
   {
     title: "Coursework Highlights",
@@ -113,7 +139,7 @@ export const education = [
     organization: "University of Florida - Gainesville, FL",
     detail: "GPA: 3.89/4.0",
     description:
-      "Current coursework: Pattern Recognition in Intelligent Systems, Agentic AI, and Engineering Innovation. Additional coursework includes AI Systems, Machine Learning, Applied Deep Learning, Trustworthy ML, Computer Vision & Image Processing, and AI Ethics.",
+      "Coursework: Agentic AI, Pattern Recognition in Intelligent Systems, Applied Deep Learning, Trustworthy ML, Computer Vision & Image Processing, Engineering Innovation, and AI Ethics.",
   },
   {
     date: "Aug 2021 - Jun 2025",
@@ -121,7 +147,7 @@ export const education = [
     organization: "Cummins College of Engineering - Pune, India",
     detail: "GPA: 8.7/10",
     description:
-      "Honors in Data Science & ML. Coursework: Software Engineering, Web Dev, Android Dev, Data Structures, Algorithms, OS, Networks & Security, Blockchain, DBMS, DevOps.",
+      "Honors in Data Science & ML. Core foundations: Data Structures & Algorithms, Software Engineering, Distributed Systems, Operating Systems, Networks & Security, DBMS, DevOps.",
   },
   {
     date: "2019 - 2021",
@@ -146,22 +172,24 @@ export const experiences = [
     date: "Jun 2026 - Aug 2026",
     title: "Software Intern, Digital Cloud Solutions",
     organization: "KPMG India",
+    roles: ["FDE", "SWE", "AI"],
     description:
-      "Built enterprise AI applications using Azure OpenAI, LangChain, GitHub Copilot, and Azure cloud services to automate software development workflows, enabling real-time monitoring, insight generation, and intelligent SDLC automation. Developed a domain-independent platform of multi-agent workflows for automated data understanding, autonomous KPI discovery, insight generation, and predictive analytics.",
+      "Built enterprise AI tools on Azure OpenAI and LangChain, plus a reusable 4-layer multi-agent platform that automates KPI discovery and software delivery.",
     cvBullets: [
-      "Built enterprise AI applications with Azure OpenAI, LangChain, GitHub Copilot, and Azure services, automating software development workflows and enabling real-time monitoring.",
-      "Developed a domain-independent multi-agent analytics platform that automated data understanding, KPI discovery, insight generation, and predictive analysis.",
+      "Automated cloud software delivery monitoring across enterprise teams by building Azure OpenAI, LangChain, and GitHub Copilot workflows, reducing manual tracking overhead.",
+      "Designed a domain-independent, 4-layer multi-agent analytics platform (ingestion, reasoning, prediction, output) to turn raw business tables into repeatable KPIs, insights, and predictive reports.",
     ],
   },
   {
     date: "Apr 2026 - Sep 2026",
     title: "AI Software Engineer",
     organization: "Prepify - Evy",
+    roles: ["FDE", "SWE", "AI"],
     description:
-      "Improved a real-time AI candidate interviewing platform by diagnosing LLM failure modes, refining prompts and agent workflows, and building a turn-level observation dashboard with heuristic and Gemini LLM judge evaluation tracking end-of-turn to LLM/TTS latency, prompt versions, hallucinations, guardrails, and response relevance.",
+      "Improved a live AI voice-interview platform by fixing LLM failure modes and shipping a turn-by-turn evaluation and latency dashboard.",
     cvBullets: [
-      "Diagnosed LLM failure modes across real-time AI candidate interviews and shipped prompt and agent workflow updates to improve response relevance and dialogue flow.",
-      "Built a turn-level observation and heuristic + LLM judge evaluation pipeline tracking candidate end-of-turn, LLM completion, and TTS latency alongside prompt versions, guardrails, and hallucinations.",
+      "Diagnosed live AI voice-interview failure modes—including repeated questions, weak follow-ups, and off-track turns—and shipped prompt and workflow fixes to stabilize dialogue quality.",
+      "Built a full-stack observability dashboard (TypeScript, React, Express, FastAPI) combining heuristic checks and Gemini judge scoring with unit/route tests, giving engineers turn-level visibility into EOT-to-LLM/TTS latency, hallucinations, and guardrails.",
     ],
     links: [{ label: "Visit Evy", href: "https://evy.io/" }],
   },
@@ -169,30 +197,35 @@ export const experiences = [
     date: "Jan 2026 - Present",
     title: "Graduate Student Assistant",
     organization: "SERMOS Lab - University of Florida",
+    roles: ["ML", "SWE", "AI"],
     description:
-      "Supporting a transdisciplinary AI and data science lab building smart, equitable, resilient mobility and emergency response systems. Benchmarked 10+ time-series and transformer architectures (TimesFM, Chronos, TabPFN, PatchTST, iTransformer) on UF's HiPerGator NVIDIA A100 cluster, built an automated de-identification pipeline for 2,472 Hurricane Ian street-level disaster images, and reduced geospatial data ingestion latency by 35%.",
+      "Benchmarked 10+ forecasting models on A100 GPUs, cut geospatial pipeline latency by 35%, and built a computer vision privacy pipeline for 2,472 disaster images.",
     cvBullets: [
-      "Benchmarked 10+ time-series and transformer architectures (TimesFM, Chronos, TabPFN, PatchTST, iTransformer) on UF's HiPerGator A100 cluster for emergency hazard forecasting.",
-      "Built an automated multimodal de-identification pipeline for 2,472 Hurricane Ian street-level images, redacting faces, license plates, house numbers, and PII for privacy-preserving research release.",
-      "Reduced data ingestion latency by 35% across large geospatial and traffic pipelines by redesigning Python workflows.",
+      "Benchmarked 10+ time-series and transformer architectures (TimesFM, Chronos, TabPFN, PatchTST, iTransformer) on UF HiPerGator NVIDIA A100 GPUs to evaluate hazard forecasting accuracy under extreme events.",
+      "Built an automated and human-reviewed CV de-identification pipeline (YuNet, YOLOX-S, YOLOv9-S, PP-OCRv3/Tesseract) that redacted 2,566 privacy regions across 2,472 Hurricane Ian images for safe public DesignSafe release.",
+      "Cut geospatial and traffic data ingestion latency by 35% by redesigning Python preprocessing and caching workflows.",
     ],
     links: [
       {
         label: "Visit SERMOS Lab",
         href: "https://faculty.eng.ufl.edu/sermos-lab/",
       },
+      {
+        label: "Validation Repo",
+        href: "https://github.com/Mrun9/hurricane-ian-privacy-enhancement",
+      },
     ],
   },
   {
     date: "Jun 2024 - Dec 2024",
-    title: "Research Intern",
+    title: "Research Intern (iSURE Fellow)",
     organization: "Center for Research Computing - University of Notre Dame, IN",
+    roles: ["ML", "SWE", "AI"],
     description:
-      "Created and deployed an AI agent for data acquisition from dark marketplaces. The hardest piece was automating puzzle image-based CAPTCHA solving, which led me into multimodal model evaluation, image preprocessing, and a research presentation at Notre Dame.",
+      "Automated data collection across 200+ adversarial web pages in 92 minutes using Selenium, OpenCV, and multimodal LLMs with 93.3% CAPTCHA accuracy.",
     cvBullets: [
-      "Built and deployed an AI agent for data acquisition from dark marketplaces, automating a complex research collection workflow.",
-      "Developed a computer-vision pipeline for puzzle-image CAPTCHA solving within a multimodal agent workflow.",
-      "Evaluated multimodal models and image-preprocessing methods, then presented the findings at Notre Dame's Summer Undergraduate Research Symposium.",
+      "Automated cybersecurity data extraction across 200+ adversarial web pages blocked by visual puzzle CAPTCHAs by building a Selenium, OpenCV, and multimodal LLM agent.",
+      "Benchmarked OpenAI and Anthropic vision models across puzzle difficulty levels, processing 200+ environments in 92 minutes at 93.3% CAPTCHA accuracy and co-authoring Springer LNAI 16516 and ICAART 2025 papers.",
     ],
     links: [
       { label: "Visit CRC", href: "https://crc.nd.edu/" },
@@ -230,204 +263,283 @@ export const projectDomains = [
 
 export const projects = [
   {
-    title: "Co-Wingman - Edge AI & Real-Time Speech Anxiety Detection",
-    domain: "perception-ml",
-    timeframe: "2025 - 2026",
+    title: "AI Insight Reporter — Evidence-Grounded Local Analytics Platform",
+    domain: "ai-systems",
+    roles: ["FDE", "SWE", "AI"],
+    timeframe: "2026",
+    summary:
+      "Local-first analytics app where Python owns all metric calculations and local Ollama models write verified, zero-hallucination reports.",
     bullets: [
-      "Detected speech anxiety with 96% recall and 1.2–1.5s latency using a PyTorch CNN-LSTM on rolling 5-second MFCC audio windows, paired with Whisper transcription, SHAP explainability, Docker, and Prometheus/Grafana monitoring.",
-      "Deployed on NVIDIA Jetson Orin Nano (8 GB) with local NVIDIA NeMo Conformer-CTC ASR and sequential FastPitch/HiFi-GAN TTS under strict memory budgets.",
-      "Generated bounded, strict-JSON conversational recovery cues via NVIDIA Nemotron (nemotron-3-nano-30b-a3b) on UF NaviGator alongside the local disfluency/anxiety detection pipeline.",
+      "Eliminated LLM arithmetic hallucinations and external data leakage by separating deterministic DuckDB/SciPy computation from local Ollama prose generation.",
+      "Built CSV, JSON, and XLSX ingestion, derived KPI formulas, Tukey IQR anomaly detection, interactive chart building, and Q&A chat in Flask with fact-ID output verification.",
+      "Delivered auditable HTML, JSON, and print-ready PDF exports with offline fallbacks, verified across 33 automated test files.",
+    ],
+    tags: ["Python", "Flask", "DuckDB", "SciPy", "Ollama", "SQLite", "PDF/HTML Export"],
+    interactiveDemo: "ai-insight-reporter",
+    github: "https://github.com/Mrun9/Ollama_AI_reports",
+    featured: true,
+  },
+  {
+    title: "Co-Wingman — Edge AI & Real-Time Speech Anxiety Assistant",
+    domain: "perception-ml",
+    roles: ["ML", "AI", "SWE"],
+    timeframe: "2025 - 2026",
+    summary:
+      "Real-time speech-anxiety assistant achieving 96% recall at 1.2–1.5s latency using PyTorch CNN-LSTM, NeMo ASR, and Nemotron 30B on NVIDIA Jetson Orin Nano.",
+    bullets: [
+      "Detected speech-freeze and anxiety events at 96% recall within 1.2–1.5s latency by training a PyTorch CNN-LSTM on 5-second MFCC audio windows with SHAP attribution.",
+      "Fit on-device 13M-param NeMo Conformer-CTC ASR and sequential FastPitch/HiFi-GAN TTS inside an 8 GB NVIDIA Jetson Orin Nano memory budget with zero transcript logging.",
+      "Enforced strict 256-token JSON-schema recovery cues via NVIDIA Nemotron (30B) and instrumented Docker, Prometheus, and Grafana telemetry.",
     ],
     tags: ["PyTorch", "NVIDIA Jetson", "Nemotron", "CNN-LSTM", "NeMo ASR", "SHAP", "Docker"],
+    website: "https://co-wingman-ai.github.io/Co-Wingman-Edge-AI/website/",
+    websiteLabel: "GitHub Page",
     github: "https://github.com/Mrun9/Co-Wingman-AIS-Project",
     edgeGithub: "https://github.com/Co-Wingman-AI/Co-Wingman-Edge-AI",
     demo: "https://youtu.be/-m-4j05gbFc",
     featured: true,
   },
   {
-    title: "Medical Image Classification Using BiomedCLIP",
-    domain: "perception-ml",
-    timeframe: "2026 · IC3 Hackathon",
+    title: "PRISM — Pre-Launch Product Risk & Failure Simulation Agent",
+    domain: "ai-systems",
+    roles: ["FDE", "AI", "SWE"],
+    timeframe: "2026",
+    summary:
+      "Evidence-grounded multi-agent risk tester backed by 351 passing tests and 21,691 empirical failure cases across 6 product risk areas.",
     bullets: [
-      "Developed a parameter-efficient fine-tuning framework for BiomedCLIP to classify CT images across 8 anatomical organs and 3 imaging views using vision-language alignment.",
-      "Implemented spatial and layer-aware LoRA integrating convolutional spatial adapters, adaptive LoRA ranks, and DoRA-style weight adaptation to enhance anatomical feature learning.",
-      "Achieved 99.4% validation accuracy and 93% accuracy on unseen test data through 5-fold stratified cross-validation on UF's HiPerGator GPU cluster with paired augmentation and confusion-matrix analysis.",
+      "Replaced generic LLM launch checklists with a 5-stage Python pipeline combining budgeted ReAct web search, LATS branching failure simulation, and Reflexion claim verification.",
+      "Engineered Pydantic data contracts, SSRF-guarded search, SQLite FTS5 indexing over 21,691 failure cases, and a human-in-the-loop assumption control center.",
+      "Delivered citation-verified Markdown, JSON, and CLI validation pilots with zero uncited failure claims, validated by 351 passing unit and integration tests.",
     ],
-    tags: ["PyTorch", "BiomedCLIP", "Spatial LoRA / DoRA", "Vision Transformers", "NVIDIA GPUs", "HiPerGator"],
+    tags: ["Python", "ReAct / LATS / Reflexion", "Pydantic", "SQLite FTS5", "Pytest (351 tests)"],
+    interactiveDemo: "prism",
+    github: "https://github.com/Mrun9/PRISM",
+    demo: "https://youtu.be/sfdFqIs0DLA",
+    featured: true,
   },
   {
-    title: "HushGrid - 3D AeroAcoustic Data Center Digital Twin",
-    domain: "software-web",
+    title: "RAMPART — Spatial Graph Neural Network for Solar Grid Alerts",
+    domain: "perception-ml",
+    roles: ["ML", "AI"],
     timeframe: "2026",
+    summary:
+      "Spatial GNN cutting solar ramp false alarms by 5.4× (9.48% vs. 50.92% LSTM) across 137 stations with 27.8-minute advance warning on A100 GPUs.",
     bullets: [
-      "Built an interactive 3D spatial digital twin (Three.js / React Three Fiber) simulating hyperscale data center cooling noise using ISO 9613-2 propagation, Maekawa diffraction, barrier walls, and regional bio-acoustic tree buffers.",
-      "Implemented a live Web Audio API acoustic synthesizer ('listen at neighbor's porch'), thermodynamic chiller COP / PUE / carbon telemetry, and 'follow-the-moon' nocturnal workload shifting across 5 global sites.",
-      "Generated municipal acoustic compliance and CapEx/OPEX budget reports backed by 20 automated unit tests across acoustics, energy, and thermal physics.",
+      "Captured incoming cloud-front propagation across neighboring plants by building a PyTorch MeshGraphNet-style GNN over a 137-station, 685-edge directed k-NN graph.",
+      "Paired MAE regression with a focal-loss ramp classification head and benchmarked via Slurm on UF HiPerGator A100 GPUs across 2,336 strict chronological test windows.",
+      "Cut false alarms by 5.4× (9.48% vs. 50.92% LSTM), lowered MAE to 0.0359, and delivered 27.8-minute lead time (~166.7 tons/day projected CO2 savings).",
+    ],
+    tags: ["PyTorch", "Graph Neural Networks", "MeshGraphNet", "HiPerGator A100", "Slurm"],
+    interactiveDemo: "rampart",
+    featured: true,
+  },
+  {
+    title: "HushGrid — 3D AeroAcoustic Data Center Digital Twin",
+    domain: "software-web",
+    roles: ["SWE", "FDE"],
+    timeframe: "2026",
+    summary:
+      "3D Three.js digital twin simulating data center cooling noise, live Web Audio sound, PUE energy, and curfew compliance across 5 global sites.",
+    bullets: [
+      "Enabled pre-construction noise mitigation testing against 40–45 dBA municipal curfews using a React + Three.js digital twin with ISO 9613-2 propagation and Maekawa diffraction.",
+      "Engineered a live Web Audio API 'listen at neighbor's porch' synthesizer, chiller COP/PUE/carbon modeling, and nocturnal load shifting across 5 global sites.",
+      "Automated municipal compliance and CapEx/OPEX comparison reports, verified by 20 physics, acoustic, and energy unit tests.",
     ],
     tags: ["React", "Three.js", "Web Audio API", "ISO 9613-2", "Digital Twin", "JavaScript"],
+    interactiveDemo: "hushgrid",
     github: "https://github.com/Mrun9/mini-datacenter-digital-twin",
     demo: "https://youtu.be/Z4_6y3WAGTc",
+    featured: true,
   },
   {
-    title: "FeedForward - AI Educational Discovery Platform",
+    title: "FeedForward — AI Educational Discovery Platform",
     domain: "ai-systems",
+    roles: ["SWE", "FDE", "AI"],
     timeframe: "2026 · Google DevFest Track Winner",
+    summary:
+      "Led a 4-person team to Track Winner honors at Google DevFest 2026, shipping a React Flow + FastAPI + Gemma 4 reading and quiz platform.",
     bullets: [
-      "Led a 4-person engineering team to Track Winner honors at Google DevFest 2026, building a curated and private PDF/arXiv educational discovery feed and reader.",
-      "Implemented interactive React Flow knowledge maps, cited contextual AI chat, flashcards, and scored quizzes powered by FastAPI, PyMuPDF, and Ollama / UF NaviGator Gemma 4.",
-      "Added interest-ranked onboarding, official RSS publisher previews, NotebookLM source handoff, and protected operations metrics.",
+      "Led a 4-engineer team to Track Winner honors at Google DevFest 2026, coordinating frontend, backend, and AI API contracts from ideation to live demo.",
+      "Built PyMuPDF PDF/arXiv ingestion, interactive React Flow concept maps, cited AI chat (Ollama / Gemma 4), flashcards, scored quizzes, and RSS publisher previews.",
+      "Verified end-to-end reliability using Playwright map checks, pytest API tests, and strict TypeScript schema validation.",
     ],
     tags: ["React", "TypeScript", "FastAPI", "React Flow", "Gemma 4", "Ollama"],
+    interactiveDemo: "feedforward",
     github: "https://github.com/FeedForward-DevFest/feedforward",
+    featured: true,
   },
   {
-    title: "PRISM - Product Risk Identification & Simulation Agent",
-    domain: "ai-systems",
-    timeframe: "2026",
+    title: "Medical Image Classification Using BiomedCLIP",
+    domain: "perception-ml",
+    roles: ["ML", "AI"],
+    timeframe: "2026 · IC3 Hackathon",
+    summary:
+      "Fine-tuned BiomedCLIP with spatial LoRA/DoRA adapters on UF HiPerGator GPUs, reaching 99.4% validation and 93% unseen test accuracy across 8 organs.",
     bullets: [
-      "Built an evidence-grounded pre-launch product risk agent combining budgeted ReAct web investigation, Language Agent Tree Search (LATS) for branching failure simulation, and Reflexion citation verification.",
-      "Decomposes product ideas across 6 risk dimensions using Python, Pydantic contracts, SQLite/FTS5 evidence indexing, and batched claim verification against verbatim quotes.",
-      "Synthesizes actionable Product Stress-Test Reports with boundary-threshold questions and paired validation pilots (Markdown, JSON, CLI).",
+      "Adapted BiomedCLIP to classify multi-view CT scans across 8 anatomical organs and 3 imaging views without expensive full-model fine-tuning.",
+      "Implemented convolutional spatial adapters alongside layer-aware LoRA and DoRA weight updates with paired augmentation in PyTorch.",
+      "Achieved 99.4% validation accuracy and 93% unseen test accuracy across 5-fold stratified cross-validation on UF HiPerGator GPUs in a 2-day sprint.",
     ],
-    tags: ["Python", "ReAct / LATS / Reflexion", "Pydantic", "SQLite FTS5", "Agentic AI"],
-    github: "https://github.com/Mrun9/PRISM",
-    featured: true,
+    tags: ["PyTorch", "BiomedCLIP", "LoRA / DoRA", "Vision Transformers", "HiPerGator GPUs"],
+    interactiveDemo: "biomedclip",
   },
   {
     title: "Hurricane Ian Flood Assessment Agent",
     domain: "ai-systems",
+    roles: ["AI", "FDE", "SWE"],
     timeframe: "2026",
+    summary:
+      "LangChain tool-calling agent (Mistral Small 3.1) over live NOAA 6-minute tide gauges and USGS flood marks in a 4-view Streamlit app.",
     bullets: [
-      "Built a LangChain tool-calling agent powered by Mistral Small 3.1 (UF NaviGator API) and Streamlit to analyze coastal flood severity with auditable execution logs.",
-      "Integrated NOAA tide-gauge observations, astronomical tide predictions, and flood thresholds with USGS high-water-mark spatial context across Lee County and Fort Myers.",
-      "Distinguished gauge water-surface elevation and storm residuals from ground inundation depth via interactive maps and observed-vs-predicted time-series charts.",
+      "Eliminated elevation datum mix-ups and LLM number fabrication in coastal surge reporting by wiring Mistral Small 3.1 (UF NaviGator) to deterministic NOAA/USGS tools.",
+      "Added SHA-256 artifact caching, automated datum alignment, and an output guard rejecting unverified numbers in generated flood summaries.",
+      "Flagged the 7.257 ft Fort Myers gauge (8725520) peak against 3 NOAA flood thresholds inside a 4-view Streamlit app (chat, KPIs, Lee County map, redacted logs).",
     ],
     tags: ["LangChain", "Mistral Small 3.1", "Streamlit", "NOAA / USGS APIs", "Python"],
+    interactiveDemo: "hurricane-ian-flood",
     github: "https://github.com/Mrun9/hurricane-ian-flood-assessment-agent",
     demo: "https://youtube.com/shorts/UHaUihtzUL0",
-    featured: true,
-  },
-  {
-    title: "RAMPART - Renewable Advection Mesh for Power Alert & Ramp Tracking",
-    domain: "perception-ml",
-    timeframe: "2026",
-    bullets: [
-      "Implemented a MeshGraphNet/GraphCast-inspired spatial message-passing GNN in PyTorch over a 137-station k-NN renewable grid graph (685 directed edges) to predict cloud-front solar power ramps 35–45 minutes ahead.",
-      "Designed a dual-head encode-process-decode architecture combining continuous power regression with focal-loss ramp classification for rare-event forecasting.",
-      "Built Slurm and NVIDIA A100 training pipelines on UF's HiPerGator cluster along with a 300-DPI poster visualization suite comparing GNN alerts against single-station LSTM baselines.",
-    ],
-    tags: ["PyTorch", "Graph Neural Networks", "MeshGraphNet", "HiPerGator", "Focal Loss"],
-  },
-  {
-    title: "SurgiTwin - 3D Laparoscopic Surgical Dexterity Simulator",
-    domain: "software-web",
-    timeframe: "2026",
-    bullets: [
-      "Built a browser-based 3D laparoscopic peg-transfer simulator using React, TypeScript, Three.js / React Three Fiber, and Rapier 3D rigid-body physics.",
-      "Integrated real-time MediaPipe Hand Landmarker webcam tracking with double-threshold pinch hysteresis, palm-scale depth estimation, and a full Mouse Demo fallback.",
-      "Implemented compound 8-segment hollow ring colliders and real-time dexterity telemetry tracking completion time, path length, movement efficiency, drops, and grasp misses.",
-    ],
-    tags: ["React", "TypeScript", "Three.js", "Rapier 3D", "MediaPipe"],
-  },
-  {
-    title: "ClosetTwin - Gesture-Controlled Fashion Digital Twin",
-    domain: "software-web",
-    timeframe: "2026",
-    bullets: [
-      "Built a local-first webcam fashion mirror using MediaPipe Hand and Pose Landmarkers in the browser for smoothed hand cursors, pinch gestures, and gesture scrolling.",
-      "Implemented pose-following top and jacket AR overlays aligned by shoulder width, torso length, and shoulder angle with per-garment placement calibration.",
-      "Added a persistent IndexedDB wardrobe, saved outfit combinations, worn history tracking, and explainable local outfit recommendations.",
-    ],
-    tags: ["React", "TypeScript", "MediaPipe", "IndexedDB", "Computer Vision"],
-  },
-  {
-    title: "LLM Quantization Masterclass & FinTech Benchmarking",
-    domain: "ai-systems",
-    timeframe: "2026",
-    bullets: [
-      "Implemented post-training quantization algorithms from first principles in vectorized PyTorch, covering symmetric/asymmetric scaling, INT4 bit-packing, FP8 (E4M3/E5M2), AWQ, and GPTQ Hessian error compensation.",
-      "Simulated layer-by-layer cosine similarity drift across transformer layers and diagnosed the 6.7B-scale outlier activation phenomenon.",
-      "Applied quantization experiments to financial language tasks via a FinTech quantization benchmark suite and reproducible experiment runner.",
-    ],
-    tags: ["PyTorch", "Quantization", "AWQ / GPTQ", "FP8 / INT4", "LLMs"],
-  },
-  {
-    title: "AutoGen Research Paper Scout & Reviewer",
-    domain: "ai-systems",
-    timeframe: "2026",
-    bullets: [
-      "Built a collaborative multi-agent literature discovery system using Microsoft AutoGen coordinating ResearchCoordinator, PaperScout, and LiteratureReviewer agents.",
-      "Connected PaperScout to the live public arXiv API to translate research questions into Boolean queries and retrieve verified abstracts and direct PDF links.",
-      "Automated methodology critique and executive markdown comparison tables without single-LLM citation hallucination.",
-    ],
-    tags: ["Python", "Microsoft AutoGen", "arXiv API", "Multi-Agent Systems", "LLMs"],
-  },
-  {
-    title: "GeoAI-Act 2.0 - Multi-Agent Mobility Copilot",
-    domain: "ai-systems",
-    timeframe: "2026",
-    bullets: [
-      "Built a closed-loop multi-agent mobility prototype implementing a dual-timescale 'Day & Night' cognitive architecture over simulated GPS commute streams.",
-      "Combined a causal sliding-window stay detector, OpenStreetMap topological ray-casting (road centerlines vs. commercial parcels), and a <2 KB persistent persona habit graph.",
-      "Added fast-loop traffic-jam retraction and slow-loop nighttime reflection agents to disambiguate stops and refine user routines.",
-    ],
-    tags: ["Python", "Multi-Agent Systems", "GeoAI", "OpenStreetMap", "Spatial AI"],
   },
   {
     title: "Adversarial Jailbreak Detection System for LLMs",
     domain: "ai-systems",
+    roles: ["AI", "ML", "SWE"],
     timeframe: "2026",
+    summary:
+      "Two-stage LLM guardrail pairing a FAISS semantic cache with fine-tuned DistilBERT to hit 89% detection accuracy and 30% lower latency.",
     bullets: [
-      "Achieved 89% detection accuracy on adversarial prompt shifts using a two-stage FAISS vector similarity and fine-tuned DistilBERT classifier.",
-      "Reduced inference latency by 30% and eliminated redundant LLM compute via sub-millisecond FAISS semantic vector caching.",
-      "Built an NLP prompt mutator module and deployed live jailbreak classification to browser traffic for the UF EED Research Symposium 2026.",
+      "Defended downstream LLMs against mutated prompt injections by pairing a sub-millisecond FAISS semantic vector cache with a fine-tuned DistilBERT classifier.",
+      "Built an NLP prompt mutator for robustness evaluation and exposed calibrated balanced (0.51) and strict (0.85) operating modes in a Flask dashboard and browser extension.",
+      "Reached 89% detection accuracy under adversarial prompt shifts while cutting screening latency by 30%, presented at the UF EED Research Symposium 2026.",
     ],
-    tags: ["DistilBERT", "FAISS", "Adversarial ML", "Browser Extension", "Python"],
+    tags: ["DistilBERT", "FAISS", "Adversarial ML", "Flask", "Browser Extension", "Python"],
+    interactiveDemo: "jailbreak-detection",
     github: "https://github.com/Mrun9/Jailbreaking-Detection",
     demo: "https://youtu.be/2m1bjQLTjmw",
   },
   {
+    title: "SurgiTwin — 3D Laparoscopic Surgical Dexterity Simulator",
+    domain: "software-web",
+    roles: ["SWE", "ML"],
+    timeframe: "2026",
+    summary:
+      "Browser-based 3D peg-transfer surgical simulator built with React, TypeScript, Three.js, Rapier 3D rigid-body physics, and MediaPipe hand tracking.",
+    bullets: [
+      "Replaced costly physical peg-transfer trainers with a zero-install browser simulator built in React, TypeScript, Three.js / React Three Fiber, and Rapier 3D.",
+      "Engineered 8-segment compound hollow ring colliders and integrated MediaPipe 21-landmark hand tracking with pinch hysteresis, palm-scale depth, and Mouse Demo fallback.",
+      "Tracked real-time dexterity telemetry—completion time, path length, movement efficiency, drops, and grasp misses—at interactive local frame rates.",
+    ],
+    tags: ["React", "TypeScript", "Three.js", "Rapier 3D", "MediaPipe"],
+    interactiveDemo: "surgitwin",
+  },
+  {
+    title: "ClosetTwin — Gesture-Controlled Fashion Digital Twin",
+    domain: "software-web",
+    roles: ["SWE", "ML"],
+    timeframe: "2026",
+    summary:
+      "Local-first webcam fashion mirror using MediaPipe Hand/Pose tracking, browser AR garment overlays, and IndexedDB wardrobe persistence.",
+    bullets: [
+      "Built a privacy-preserving virtual try-on mirror running fully in the browser via MediaPipe Hand and Pose Landmarkers in React and TypeScript.",
+      "Implemented touchless pinch-click navigation, shoulder/torso-aligned AR garment overlays with per-item calibration, and persistent IndexedDB wardrobe storage.",
+      "Added explainable local outfit recommendations and worn-history tracking, verified with Vitest and synthetic mirror-geometry tests.",
+    ],
+    tags: ["React", "TypeScript", "MediaPipe", "IndexedDB", "Computer Vision"],
+    interactiveDemo: "closettwin",
+  },
+  {
+    title: "GeoAI-Act 2.0 — Multi-Agent Mobility Copilot",
+    domain: "ai-systems",
+    roles: ["AI", "SWE"],
+    timeframe: "2026",
+    summary:
+      "Closed-loop mobility copilot with a dual-timescale cognitive loop, OpenStreetMap ray-casting, and a <2 KB private user habit graph.",
+    bullets: [
+      "Distinguished brief traffic-light stops from genuine errands in real time using a causal sliding-window stay detector and OpenStreetMap 2D parcel ray-casting.",
+      "Coordinated a fast-loop traffic-jam retraction critic with a slow-loop nightly reflection agent in zero-dependency Python.",
+      "Minimized user prompts to ambiguous multi-tenant plazas while persisting personal commute routines in a <2 KB JSON habit graph.",
+    ],
+    tags: ["Python", "Multi-Agent Systems", "GeoAI", "OpenStreetMap", "Spatial AI"],
+    interactiveDemo: "geoai-act",
+  },
+  {
+    title: "AutoGen Research Paper Scout & Reviewer",
+    domain: "ai-systems",
+    roles: ["AI", "SWE"],
+    timeframe: "2026",
+    summary:
+      "Microsoft AutoGen 3-agent team querying live arXiv APIs to filter papers, critique methods, and eliminate single-LLM citation hallucinations.",
+    bullets: [
+      "Eliminated fabricated citations in automated literature reviews by coordinating ResearchCoordinator, PaperScout, and LiteratureReviewer agents in Microsoft AutoGen.",
+      "Connected PaperScout to the live public arXiv XML API with support for OpenAI, Gemini, local Ollama, and an offline simulation mode.",
+      "Generated structured Markdown comparison tables detailing methodology pros/cons alongside verified abstracts and direct arXiv PDF links.",
+    ],
+    tags: ["Python", "Microsoft AutoGen", "arXiv API", "Multi-Agent Systems", "Ollama / Gemini"],
+    interactiveDemo: "autogen-scout",
+  },
+  {
     title: "Currency Exchange Rate Prediction via Sentiment Analysis",
     domain: "perception-ml",
+    roles: ["ML"],
+    summary:
+      "Combined 10+ years of historical FX data with 2,000+ NLP-scored tweets to predict USD-INR rates at 90% test accuracy (Mined Hackathon Winner).",
     bullets: [
-      "Predicted USD-to-INR rates at 90% testing accuracy using Decision Tree Regressors.",
-      "Grounded exchange-rate forecasts in 10+ years of historical data.",
-      "Added sentiment analysis by processing 2,000+ tweets through an NLP pipeline.",
+      "Captured market-sentiment swings alongside macroeconomic history by pairing 10+ years of FX data with 2,000+ NLTK-scored tweets.",
+      "Trained Decision Tree Regressors inside a Streamlit forecasting app, reaching 90% testing accuracy and winning 1st place at Mined Hackathon 2023.",
+      "Extended the forecasting pipeline with deep LSTM architectures published at Springer ICICT 2024.",
     ],
     tags: ["Scikit-learn", "NLTK", "Sentiment Analysis", "Streamlit"],
     github: "https://github.com/Mrun9/Speech_Alchemy",
   },
   {
-    title: "CruxCapture - Multimodal Summarization Platform",
+    title: "CruxCapture — Multimodal Summarization Android App",
     domain: "ai-systems",
+    roles: ["SWE", "AI"],
     timeframe: "Jan 2024 - Apr 2024",
+    summary:
+      "Android app summarizing text, audio, and video in under 10 seconds with Firebase authentication, cloud sync, and PDF export.",
     bullets: [
-          "Summarized text, audio, and video in under 10 seconds using external AI APIs.",
-          "Enabled authenticated access and cloud sync through Firebase integration.",
-          "Made summaries portable through PDF export and email and messaging sharing."
+      "Consolidated lecture, voice-note, and video condensation into a single Java Android Studio app integrating external multimodal AI APIs.",
+      "Added Firebase Authentication, cloud persistence, and one-tap PDF export with email and messaging sharing, delivering summaries in under 10 seconds.",
     ],
     tags: ["Java", "Android Studio", "Firebase", "REST APIs", "AI APIs"],
     github: "https://github.com/sayli2003/Summerizer",
   },
   {
-    title: "Quiz Application",
+    title: "Quiz Application — Full-Stack Secure Assessment Platform",
     domain: "software-web",
+    roles: ["SWE"],
     timeframe: "Jan 2025 - Apr 2025",
+    summary:
+      "Role-based Flask and SQL assessment app with performance analytics, hardened against SQL injection and XSS vulnerabilities.",
     bullets: [
-          "Enabled role-based quiz access through a full-stack platform with authentication.",
-          "Tracked scores and user performance through SQL-backed quiz management and analytics.",
-          "Addressed SQL injection and XSS vulnerabilities through security testing and patches."
+      "Built a role-based assessment portal using Flask, SQL, and JavaScript to isolate instructor administration from timed student quizzes and score analytics.",
+      "Conducted security testing across form inputs and query handlers, patching SQL injection and XSS vectors across user-facing routes.",
     ],
-    tags: ["Python", "Flask", "SQL", "JavaScript", "Security"],
+    tags: ["Python", "Flask", "SQL", "JavaScript", "App Security"],
     github: "https://github.com/aaditeeiche/quiz-master-isl",
   },
   {
-    title: "Pawsitivity - Rescue Center Path Finder",
+    title: "Sign Language Detection using KNN",
     domain: "perception-ml",
+    roles: ["ML"],
+    summary:
+      "Real-time alphabet sign language classifier built with OpenCV hand-feature extraction and K-Nearest Neighbors at 96% accuracy.",
     bullets: [
-          "Identified the nearest rescue center for an injured dog using Dijkstra’s algorithm.",
-          "Enabled location-based rescue routing by modeling the search as a graph problem.",
-          "Applied data structures to emergency routing through a Java project."
+      "Translated live webcam hand gestures into readable alphabet text using an OpenCV feature-extraction pipeline and KNN classifier in Python.",
+      "Achieved 96% average classification accuracy across alphabet signs during real-time evaluation.",
+    ],
+    tags: ["Machine Learning", "Computer Vision", "KNN", "Python", "OpenCV"],
+    github: "https://github.com/Aditi-Wagh/signrecognition.git",
+  },
+  {
+    title: "Pawsitivity — Rescue Center Path Finder",
+    domain: "perception-ml",
+    roles: ["SWE"],
+    summary:
+      "Emergency animal-rescue routing utility modeling city waypoints as a weighted graph in Java with Dijkstra's shortest-path algorithm.",
+    bullets: [
+      "Modeled city waypoints and animal shelters as a weighted graph in Java and implemented Dijkstra's shortest-path algorithm to locate nearest rescue centers.",
     ],
     tags: ["Data Structures", "Algorithms", "Dijkstra", "Java"],
     github: "https://github.com/Mrun9/Pawsitivity.git",
@@ -435,71 +547,63 @@ export const projects = [
   {
     title: "Stock Prediction using CrewAI",
     domain: "ai-systems",
+    roles: ["AI"],
+    summary:
+      "CrewAI multi-agent workflow coordinating researcher, financial analyst, and report-writer agents to compile structured investment briefs.",
     bullets: [
-          "Automated company research by coordinating specialized CrewAI agents.",
-          "Built investment context by gathering market news and analyzing financials and risks.",
-          "Delivered insights and recommendations through a structured investment report."
+      "Automated multi-source equity research by assigning distinct researcher, financial analyst, and report-writer roles in CrewAI powered by OpenAI.",
+      "Synthesized market news, financial metrics, and risk factors into structured company investment briefs.",
     ],
-    tags: ["Python", "CrewAI", "OpenAI", "Agents", "Financial Analysis"],
+    tags: ["Python", "CrewAI", "OpenAI", "Multi-Agent Systems", "Financial Analysis"],
     github: "https://github.com/Mrun9/Stock_Prediction-using-CrewAI",
   },
   {
-    title: "Outings - Trip Planning Website",
+    title: "Outings — Trip Planning Website",
     domain: "software-web",
+    roles: ["SWE"],
+    summary:
+      "Responsive trip-planning and destination discovery web application built with HTML, CSS, Bootstrap, and JavaScript.",
     bullets: [
-          "Enabled outing discovery through a dedicated trip-planning webpage.",
-          "Supported travel-idea organization with an HTML, CSS, Bootstrap, and JavaScript interface.",
-          "Demonstrated the working trip-planning experience through a recorded walkthrough."
+      "Designed and shipped a multi-page trip-discovery and itinerary interface using HTML, CSS, Bootstrap, and JavaScript.",
     ],
     tags: ["HTML", "CSS", "Bootstrap", "JavaScript"],
     github: "https://github.com/Mrun9/Outings",
     demo: "https://youtu.be/QwQYDMSwCes",
   },
   {
-    title: "Modern Elegance - Event Planning Website",
+    title: "Modern Elegance — Event Planning Website",
     domain: "software-web",
+    roles: ["SWE"],
+    summary:
+      "Client-facing event planning website showcasing service packages, brand aesthetics, and interactive browsing.",
     bullets: [
-          "Presented Modern Elegance’s event services through a dedicated planning website.",
-          "Supported client browsing through an interface built with HTML, CSS, and JavaScript.",
-          "Communicated the event brand’s visual style through the website design."
+      "Built a responsive service showcase and package-browsing site using custom HTML, CSS, and JavaScript layouts.",
     ],
     tags: ["HTML", "CSS", "JavaScript", "Web Design"],
     github: "https://github.com/Mrun9/Modern-Elegance-Website.git",
-  },
-  {
-    title: "Sign Language Detection using KNN",
-    domain: "perception-ml",
-    bullets: [
-          "Recognized hand signs at 96% average accuracy across letters using KNN.",
-          "Made predicted signs readable by displaying recognized letters as text.",
-          "Supported accessible communication through a Python and OpenCV vision model."
-    ],
-    tags: ["Machine Learning", "Computer Vision", "KNN", "Python", "OpenCV"],
-    github: "https://github.com/Aditi-Wagh/signrecognition.git",
   },
 ];
 
 export const hackathons = [
   {
-    title: "IC3 Hackathon 2026",
-    achievement: "Participant",
-    timeframe: "2026 · 2-day sprint",
-    details: [
-      "Built a parameter-efficient fine-tuning framework for BiomedCLIP to classify CT images across 8 anatomical organs and 3 imaging views using vision-language alignment.",
-      "Implemented spatial and layer-aware LoRA with convolutional spatial adapters, adaptive LoRA ranks, and DoRA-style weight adaptation on UF's HiPerGator GPU cluster.",
-      "Achieved 99.4% validation accuracy and 93% accuracy on unseen test data evaluated with 5-fold stratified cross-validation.",
-    ],
-  },
-  {
     title: "Google DevFest 2026 Hackathon",
     achievement: "Track Winner · Team Lead",
     timeframe: "2026",
     details: [
-      "Led a 4-person engineering team to Track Winner honors at Google DevFest 2026, directing system architecture and AI prototyping for FeedForward.",
-      "Built an educational discovery feed and reader supporting private PDF/arXiv imports, React Flow knowledge maps, cited AI chat (Gemma 4 / Ollama), flashcards, and quizzes.",
+      "Led a 4-person engineering team to Track Winner honors by shipping FeedForward, an AI study platform turning dense PDFs and arXiv papers into interactive knowledge maps.",
+      "Architected the React, TypeScript, FastAPI, PyMuPDF, React Flow, and Gemma 4 / Ollama stack with cited AI chat, flashcards, scored quizzes, and schema-checked API contracts.",
     ],
     links: [
       { label: "GitHub", href: "https://github.com/FeedForward-DevFest/feedforward" },
+    ],
+  },
+  {
+    title: "IC3 Hackathon 2026",
+    achievement: "Participant",
+    timeframe: "2026 · 2-day sprint",
+    details: [
+      "Adapted BiomedCLIP to classify CT scans across 8 organs and 3 views under a 2-day compute budget using spatial and layer-aware LoRA/DoRA adapters.",
+      "Validated via 5-fold stratified cross-validation on UF HiPerGator GPUs, achieving 99.4% validation and 93% unseen test accuracy.",
     ],
   },
   {
@@ -507,8 +611,8 @@ export const hackathons = [
     achievement: "Participant",
     timeframe: "2026",
     details: [
-      "Built Co-Wingman (Wings), an Android-first conversational assistant offering short recovery questions and gentle suggestions using Expo, React Native, TypeScript, and FastAPI.",
-      "Implemented rolling 4-second audio chunking, local derived-signal difficulty scoring, Google Speech-to-Text, Vertex AI Gemma/Gemini adapters, and Firebase/Firestore session recovery.",
+      "Built Wings, a mobile conversational recovery assistant for speech anxiety using Expo, React Native, TypeScript, FastAPI, Google STT, Vertex AI Gemini/Gemma, and Firestore.",
+      "Implemented rolling 4-second audio chunking and session recovery to deliver low-friction conversational prompts in real time.",
     ],
     links: [
       { label: "GitHub", href: "https://github.com/honeyreddydaram/Wings" },
@@ -519,8 +623,8 @@ export const hackathons = [
     achievement: "Finalist",
     timeframe: "2026",
     details: [
-      "Worked with multiple medical datasets and used JMP software to explore patterns, extract observations, and present useful insights.",
-      "Focused on translating messy healthcare data into clear analytical findings and a concise presentation narrative.",
+      "Analyzed multi-table clinical healthcare records in JMP to isolate risk drivers and statistical patterns.",
+      "Selected as Finalist for translating messy healthcare tables into clear, actionable takeaways and an executive narrative.",
     ],
   },
   {
@@ -528,19 +632,15 @@ export const hackathons = [
     achievement: "Finalist",
     timeframe: "2024",
     details: [
-      "Problem statement: Braille learning application for specially abled children.",
-      "Designed around haptic touch technology as the key differentiator, making learning more tactile, interactive, and accessible.",
-      "Focused on inclusive product thinking, child-friendly interaction flows, and practical assistive technology.",
+      "Designed a haptic-touch Braille learning application for visually impaired children, reaching the finals with tactile, accessible interaction flows.",
     ],
   },
   {
     title: "Smart India Hackathon 2023",
-    achievement: "Winner",
-    timeframe: "2023 · 36-hour offline hackathon",
+    achievement: "Winner · Top 5 Nationwide",
+    timeframe: "2023 · 36-hour offline sprint",
     details: [
-      "Problem statement: Efficient enumeration of non-indexed URLs on the dark web.",
-      "Selected among the top 5 teams from a national pool of participating teams across India.",
-      "Built under the pressure of a 36-hour offline sprint, with emphasis on search strategy, automation, and presenting a working technical approach.",
+      "Engineered an automated crawling and discovery strategy to enumerate non-indexed dark-web URLs within a strict 36-hour offline sprint, placing in the top 5 nationwide to win.",
     ],
   },
   {
@@ -548,19 +648,15 @@ export const hackathons = [
     achievement: "Winner",
     timeframe: "2023",
     details: [
-      "Problem statement: USD to INR exchange-rate prediction using historical currency values and sentiment analysis.",
-      "Combined time-series signals with sentiment features to reason about currency movement and market behavior.",
-      "The project later shaped my interest in applied forecasting, financial data, and NLP-driven market signals.",
+      "Built a USD-to-INR forecasting system combining 10+ years of historical rates with NLTK sentiment over 2,000+ tweets, winning 1st place at 90% test accuracy and leading to a Springer ICICT 2024 paper.",
     ],
   },
   {
     title: "Aavishkar 2022",
-    achievement: "Winner at Zonal and Collegiate Level",
-    timeframe: "2022 · University-level research competition",
+    achievement: "Winner · Zonal & Collegiate Level",
+    timeframe: "2022 · University research competition",
     details: [
-      "Built a smart IoT system to monitor electricity usage and provide insights for more efficient power consumption.",
-      "Used a PIR sensor to detect human presence in a room and an Android app to remotely control power supply through relay switches and circuit boards.",
-      "Focused on practical energy savings, hardware-software integration, and user-facing recommendations.",
+      "Built a smart IoT energy monitor with PIR occupancy sensors, relay switches, and an Android control app, winning both Zonal and Collegiate levels for automated power reduction.",
     ],
   },
 ];
@@ -574,37 +670,27 @@ export const achievements = [
   {
     year: "2026",
     description:
-      "Built a spatial and layer-aware LoRA/DoRA BiomedCLIP classifier achieving 99.4% validation and 93% unseen test accuracy across 8 CT organs at the IC3 Hackathon 2026.",
+      "Won Track Winner honors as Team Lead of a 4-engineer team at Google DevFest 2026 with FeedForward.",
   },
   {
     year: "2026",
     description:
-      "Won Track Winner honors as Team Lead of a 4-engineer team at the Google DevFest 2026 Hackathon with FeedForward.",
+      "Built a spatial LoRA/DoRA BiomedCLIP classifier achieving 99.4% validation and 93% unseen test accuracy across 8 CT organs at IC3 Hackathon 2026.",
   },
   {
     year: "2026",
     description:
-      "Built Co-Wingman (Wings), an Android-first conversational recovery assistant with Expo, FastAPI, Google STT, and Vertex AI Gemma/Gemini at GatorHack 2026.",
+      "Built Co-Wingman (Wings), a mobile conversational recovery assistant with Expo, FastAPI, Google STT, and Vertex AI Gemini/Gemma at GatorHack 2026.",
   },
   {
-    year: "2024",
+    year: "2026",
     description:
-      "Selected for the fully funded International Summer Undergraduate Research Experience (iSURE) at the University of Notre Dame.",
-  },
-  {
-    year: "2025",
-    description:
-      "Nominated for the Best Outgoing Student Award by the Computer Engineering Department at Cummins College of Engineering.",
-  },
-  {
-    year: "2021",
-    description:
-      "Named Best Outgoing Student upon completing high school.",
+      "Selected as a Finalist at DataFest 2026 for translating complex healthcare datasets into clear analytical findings.",
   },
   {
     year: "2024 - 2026",
     description:
-      "Published five AI/ML research papers through Springer, SciTePress, and arXiv, including four first-author publications.",
+      "Published five AI/ML research papers across Springer, SciTePress, and arXiv, including four first-author publications.",
   },
   {
     year: "2024 - 2026",
@@ -614,32 +700,37 @@ export const achievements = [
   {
     year: "2025",
     description:
-      "Graduated with a B.Tech in Computer Engineering and Honors in Data Science & Machine Learning, earning an 8.7/10 GPA.",
-  },
-  {
-    year: "2026",
-    description:
-      "Selected as a finalist at DataFest 2026 for translating complex healthcare datasets into clear analytical findings.",
+      "Graduated with a B.Tech in Computer Engineering and Honors in Data Science & ML (8.7/10 GPA); nominated for Best Outgoing Student.",
   },
   {
     year: "2024",
     description:
-      "Selected as a finalist in the All India Women Hackathon for designing a haptic Braille-learning application for children.",
+      "Selected for the fully funded International Summer Undergraduate Research Experience (iSURE) at the University of Notre Dame.",
+  },
+  {
+    year: "2024",
+    description:
+      "Selected as a Finalist in the All India Women Hackathon for designing a haptic Braille-learning app for children.",
   },
   {
     year: "2023",
     description:
-      "Won Smart India Hackathon after placing among the top five teams with a dark-web URL enumeration solution built during a 36-hour sprint.",
+      "Won Smart India Hackathon (top 5 nationwide) with a dark-web URL enumeration system built in a 36-hour sprint.",
   },
   {
     year: "2023",
     description:
-      "Won the Mined Hackathon with a USD-INR forecasting system combining historical exchange-rate data and sentiment analysis.",
+      "Won the Mined Hackathon with a USD-INR forecasting system combining historical exchange-rate data and NLP sentiment analysis.",
   },
   {
     year: "2022",
     description:
-      "Won Aavishkar at both the zonal and collegiate levels with an IoT system for monitoring and reducing electricity consumption.",
+      "Won Aavishkar at both Zonal and Collegiate levels with an IoT system for monitoring and reducing electricity consumption.",
+  },
+  {
+    year: "2021",
+    description:
+      "Named Best Outgoing Student upon completing high school.",
   },
 ];
 
@@ -649,35 +740,35 @@ export const leadership = [
     title: "MS AIS Social Media Ambassador",
     organization: "University of Florida · M.S. Artificial Intelligence Systems",
     description:
-      "Represent UF's M.S. in Artificial Intelligence Systems program through social media storytelling, student project spotlights, and prospective-student community outreach.",
+      "Represent UF's M.S. in Artificial Intelligence Systems program through student project spotlights, storytelling, and prospective-student outreach.",
   },
   {
     timeframe: "2 years",
     title: "Administrative Head",
     organization: "Satellite Club · Cummins College of Engineering",
     description:
-      "Coordinated club administration and supported the planning of student-led technical activities for two years.",
+      "Managed club operations and coordinated student-led engineering activities and workshops over two years.",
   },
   {
     timeframe: "B.Tech",
     title: "Student Committee Member",
     organization: "Curriculum and Syllabus Review Committee",
     description:
-      "Represented the student perspective during the Computer Engineering curriculum and syllabus review process.",
+      "Represented student feedback during Computer Engineering curriculum and syllabus updates.",
   },
   {
     timeframe: "3 years",
     title: "Organizing Committee Member",
     organization: "Annual Inter-Collegiate Sports Event",
     description:
-      "Supported the planning and delivery of the college's annual inter-collegiate sports event for three years.",
+      "Coordinated logistics and scheduling for the college's annual inter-collegiate sports tournament for three consecutive years.",
   },
   {
     timeframe: "75+ participants",
     title: "Hackathon Organizer",
     organization: "Front-End Development Hackathon",
     description:
-      "Organized a front-end development hackathon that brought together more than 75 student participants.",
+      "Organized and ran a front-end engineering hackathon with 75+ student participants.",
   },
 ];
 
@@ -688,7 +779,7 @@ export const posters = [
     date: "July 2024",
     location: "University of Notre Dame",
     description:
-      "Presented work from my summer research internship, where I explored CAPTCHA puzzle solving with computer vision techniques inside a multimodal LLM agent workflow.",
+      "Presented my Notre Dame iSURE research on solving visual puzzle CAPTCHAs using OpenCV preprocessing inside a multimodal LLM web agent workflow (93.3% accuracy across 200+ environments).",
     images: [
       {
         src: "/posters/captcha_research_poster.jpg",
@@ -713,7 +804,7 @@ export const posters = [
     date: "December 2025",
     location: "University of Florida",
     description:
-      "Presented my first-semester UF course project on real-time speech anxiety detection, connecting model design, audio features, and practical AI system behavior.",
+      "Presented Co-Wingman's real-time speech anxiety detection architecture (96% recall, 1.2–1.5s latency) connecting MFCC audio modeling, SHAP attribution, and edge deployment.",
     images: [
       {
         src: "/posters/Co-wingman-poster.jpeg",
@@ -733,7 +824,7 @@ export const posters = [
     date: "April 2026",
     location: "University of Florida",
     description:
-      "Presented a two-stage defense pipeline combining cache-based matching and DistilBERT classification to detect jailbreak and prompt-injection attempts.",
+      "Presented our two-stage defense combining a FAISS semantic cache and fine-tuned DistilBERT classifier (89% accuracy, 30% lower latency) to block jailbreak attempts in live browser traffic.",
     images: [
       {
         src: "/posters/Jailbreak_poster.png",
@@ -765,7 +856,7 @@ export const publications = [
     ],
     venue: "arXiv preprint",
     description:
-      "Introduces a theory-grounded multi-agent framework that models household personas and structured negotiation, outperforming state-of-the-art benchmarks across travel behavior and residential mobility datasets.",
+      "Introduces a multi-agent framework modeling household personas and structured negotiation, outperforming state-of-the-art benchmarks on travel behavior and residential mobility datasets.",
     read: "https://arxiv.org/html/2604.10475v2",
   },
   {
@@ -774,7 +865,7 @@ export const publications = [
     authors: ["Mrunal Vibhute", "Kristina Radivojevic", "Paul Brenner"],
     venue: "Agents and Artificial Intelligence (ICAART 2025) - Springer LNAI 16516",
     description:
-      "Evaluates OpenAI and Anthropic multimodal models on increasingly complex image-puzzle CAPTCHAs, providing a reproducible framework for measuring visual reasoning accuracy and response time.",
+      "Evaluates OpenAI and Anthropic multimodal models on visual puzzle CAPTCHAs, providing a reproducible framework to measure visual reasoning accuracy and response time.",
     read: "https://link.springer.com/chapter/10.1007/978-3-032-25029-2_9",
   },
   {
@@ -783,7 +874,7 @@ export const publications = [
     authors: ["Mrunal Vibhute", "Neol Gutierrez", "Kristina Radivojevic", "Paul R. Brenner"],
     venue: "ICAART 2025 - Lecture Notes in Artificial Intelligence (LNAI)",
     description:
-      "Proposes an autonomous browsing system that uses visual and textual cues to traverse both surface and hidden websites for complex information-gathering tasks.",
+      "Proposes an autonomous browsing agent using visual and text cues to navigate surface and hidden websites for complex data collection.",
     read: "https://www.scitepress.org/Papers/2025/131716/131716.pdf",
   },
   {
@@ -792,7 +883,7 @@ export const publications = [
     authors: ["Mrunal Vibhute", "Anjali Naik"],
     venue: "ISD4SD 2025 - Springer",
     description:
-      "Builds a transparent misinformation classifier that highlights human-readable evidence within articles to explain why content is considered unreliable.",
+      "Builds a transparent misinformation classifier that highlights readable evidence inside articles to explain why a claim is flagged.",
     read: "https://www.researchgate.net/publication/397062758_Interpretable_Fake_News_Detection_Using_Neural_Networks_and_LIME",
   },
   {
@@ -801,7 +892,7 @@ export const publications = [
     authors: ["Mrunal Vibhute", "Shreya Mote", "Varsha Pimprale"],
     venue: "ICICT 2024 - Springer",
     description:
-      "Analyzes macroeconomic indicators and historical market data with a deep recurrent architecture to forecast future movements in a major currency pair.",
+      "Analyzes macroeconomic indicators and historical FX rates with LSTM networks to forecast currency movements.",
     read: "https://www.researchgate.net/profile/Mrunal-Vibhute/publication/382630572_USD_to_INR_Exchange_Rate_Prediction_A_Deep_Learning_Approach_for_Forecasting_Currency_Exchange_Rates_Using_Different_Techniques_of_LSTM/links/66b981018f7e1236bc50821f/USD-to-INR-Exchange-Rate-Prediction-A-Deep-Learning-Approach-for-Forecasting-Currency-Exchange-Rates-Using-Different-Techniques-of-LSTM.pdf",
   },
 ];

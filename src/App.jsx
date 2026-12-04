@@ -9,11 +9,13 @@ import {
   ChevronRight,
   CircleUserRound,
   Code2,
+  Compass,
   Cpu,
   Download,
   Eye,
   FileText,
   Github,
+  Globe,
   GraduationCap,
   Image as ImageIcon,
   Layers,
@@ -23,12 +25,14 @@ import {
   Menu,
   PenLine,
   Play,
+  Sparkles,
   Trophy,
   Users,
   Wrench,
   X,
 } from "lucide-react";
 import { createContext, useContext, useEffect, useState } from "react";
+import { DemosPage } from "./components/ProjectDemos";
 import {
   achievements,
   education,
@@ -39,10 +43,13 @@ import {
   profile,
   projects,
   publications,
+  roleTracks,
   skills,
+  stats,
 } from "./data/portfolio";
 
 const ImageModalContext = createContext(() => {});
+const NavigationContext = createContext(() => {});
 
 function ImageLightbox({ image, onClose }) {
   useEffect(() => {
@@ -112,6 +119,7 @@ function TopNav({ currentPage, navigateTo }) {
   const navLinks = [
     { id: "home", label: "About", href: "/" },
     { id: "projects", label: "Projects", href: "/projects" },
+    { id: "demos", label: "Demos", href: "/demos" },
     { id: "hackathons", label: "Hackathons", href: "/hackathons" },
     { id: "posters", label: "Posters", href: "/posters" },
     { id: "cv", label: "CV", href: "/cv" },
@@ -190,9 +198,42 @@ function SectionHeading({ icon: Icon, title, action }) {
   );
 }
 
+function RoleBadges({ roles = [] }) {
+  if (!roles.length) return null;
+  return (
+    <span className="role-pills" aria-label="Relevant roles">
+      {roles.map((role) => (
+        <span className="role-pill" key={role}>
+          {role}
+        </span>
+      ))}
+    </span>
+  );
+}
+
 function ProjectLinks({ project }) {
+  const navigateTo = useContext(NavigationContext);
+
   return (
     <span className="inline-links">
+      {project.interactiveDemo ? (
+        <a
+          href={`/demos?p=${project.interactiveDemo}`}
+          onClick={(event) => {
+            event.preventDefault();
+            navigateTo(`/demos?p=${project.interactiveDemo}`);
+          }}
+        >
+          <Sparkles size={13} />
+          Interactive Demo
+        </a>
+      ) : null}
+      {project.website ? (
+        <a href={project.website} target="_blank" rel="noreferrer">
+          <Globe size={13} />
+          {project.websiteLabel || "Live Site"}
+        </a>
+      ) : null}
       {project.github ? (
         <a href={project.github} target="_blank" rel="noreferrer">
           <Github size={13} />
@@ -208,15 +249,17 @@ function ProjectLinks({ project }) {
       {project.demo ? (
         <a href={project.demo} target="_blank" rel="noreferrer">
           <Play size={13} />
-          Demo
+          Video
         </a>
       ) : null}
     </span>
   );
 }
 
-function ProjectRow({ project, defaultExpanded = false }) {
+function ProjectRow({ project, defaultExpanded = false, forceExpanded }) {
   const [expanded, setExpanded] = useState(defaultExpanded);
+  const isExpanded = forceExpanded !== undefined ? forceExpanded : expanded;
+  const detailBullets = project.summary ? project.bullets : project.bullets.slice(1);
 
   return (
     <article className="list-row">
@@ -226,11 +269,12 @@ function ProjectRow({ project, defaultExpanded = false }) {
             type="button"
             className="list-row__toggle"
             onClick={() => setExpanded((prev) => !prev)}
-            aria-expanded={expanded}
+            aria-expanded={isExpanded}
           >
-            {expanded ? <ChevronDown size={15} /> : <ChevronRight size={15} />}
+            {isExpanded ? <ChevronDown size={15} /> : <ChevronRight size={15} />}
             <span>{project.title}</span>
           </button>
+          <RoleBadges roles={project.roles} />
           {project.timeframe ? (
             <span className="meta-note">{project.timeframe}</span>
           ) : null}
@@ -238,13 +282,13 @@ function ProjectRow({ project, defaultExpanded = false }) {
         <ProjectLinks project={project} />
       </div>
 
-      <p className="list-row__summary">{project.bullets[0]}</p>
+      <p className="list-row__summary">{project.summary || project.bullets[0]}</p>
 
-      {expanded ? (
+      {isExpanded ? (
         <div className="list-row__details">
-          {project.bullets.length > 1 ? (
+          {detailBullets.length > 0 ? (
             <ul>
-              {project.bullets.slice(1).map((bullet) => (
+              {detailBullets.map((bullet) => (
                 <li key={bullet}>{bullet}</li>
               ))}
             </ul>
@@ -273,7 +317,7 @@ function PublicationAuthors({ authors = [] }) {
 }
 
 function HomePage({ navigateTo }) {
-  const featuredProjects = projects.filter((project) => project.featured).slice(0, 3);
+  const featuredProjects = projects.filter((project) => project.featured);
   const recentRoles = experiences.slice(0, 4);
   const selectedPublications = publications.slice(0, 3);
 
@@ -285,14 +329,16 @@ function HomePage({ navigateTo }) {
             <MapPin size={13} />
             <span>{profile.location}</span>
             <span aria-hidden="true">·</span>
-            <span>M.S. AI Systems, UF (Expected May 2027)</span>
+            <span>M.S. AI Systems, UF (May 2027)</span>
           </p>
           <h1>{profile.name}</h1>
+          <p className="hero-block__roleline">
+            Forward Deployed Engineer · Software Engineer · ML &amp; AI Systems Engineer
+          </p>
           <p className="hero-block__lead">
-            I am an AI Systems graduate student and software engineer working across
-            multimodal models, agentic workflows, and edge deployment. I focus on
-            taking research ideas—from VLM fine-tuning and LangChain agents to
-            Jetson inference and LLM evaluation—and making them hold up in real use.
+            I build reliable AI products and full-stack software from scratch—taking
+            models from notebooks and research papers into tested APIs, live
+            dashboards, and edge hardware.
           </p>
           <p className="hero-block__sub">
             Currently a Graduate Research Assistant at{" "}
@@ -303,9 +349,9 @@ function HomePage({ navigateTo }) {
             >
               SERMOS Lab
             </a>{" "}
-            and MS AIS Social Media Ambassador at the University of Florida.
-            Previously interned at KPMG India, Evy (Prepify), and the University
-            of Notre Dame.
+            and MS AIS Ambassador at the University of Florida. Previously shipped
+            production AI and cloud software at KPMG India, Prepify (Evy), and the
+            University of Notre Dame.
           </p>
 
           <div className="profile-links" aria-label="Links and profiles">
@@ -342,6 +388,30 @@ function HomePage({ navigateTo }) {
         </figure>
       </section>
 
+      <section className="proof-strip" aria-label="Quick highlights">
+        {stats.map((stat) => (
+          <div className="proof-strip__item" key={stat.label}>
+            <span className="proof-strip__value">{stat.value}</span>
+            <span className="proof-strip__label">{stat.label}</span>
+          </div>
+        ))}
+      </section>
+
+      <section className="content-section" id="roles">
+        <SectionHeading icon={Compass} title="How I Contribute Across Roles" />
+        <div className="role-grid">
+          {roleTracks.map((track) => (
+            <div className="role-card" key={track.id}>
+              <div className="role-card__head">
+                <span className="role-pill role-pill--strong">{track.id}</span>
+                <h3>{track.title}</h3>
+              </div>
+              <p>{track.summary}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
       <section className="content-section" id="selected-work">
         <SectionHeading
           icon={Cpu}
@@ -359,9 +429,16 @@ function HomePage({ navigateTo }) {
             </a>
           }
         />
+        <p className="section-hint">
+          Expand any project for engineering highlights, outcomes, and tech stack.
+        </p>
         <div className="editorial-list">
-          {featuredProjects.map((project) => (
-            <ProjectRow key={project.title} project={project} />
+          {featuredProjects.map((project, index) => (
+            <ProjectRow
+              key={project.title}
+              project={project}
+              defaultExpanded={index === 0}
+            />
           ))}
         </div>
       </section>
@@ -386,12 +463,23 @@ function HomePage({ navigateTo }) {
         <div className="two-col-list">
           {recentRoles.map((role) => (
             <article className="two-col-row" key={`${role.date}-${role.title}`}>
-              <p className="two-col-row__date">{role.date}</p>
+              <div className="two-col-row__meta">
+                <p className="two-col-row__date">{role.date}</p>
+                <RoleBadges roles={role.roles} />
+              </div>
               <div className="two-col-row__body">
                 <h3>
                   {role.title} <span>· {role.organization}</span>
                 </h3>
-                <p>{role.description}</p>
+                {role.cvBullets?.length ? (
+                  <ul className="clean-bullets">
+                    {role.cvBullets.map((bullet) => (
+                      <li key={bullet}>{bullet}</li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p>{role.description}</p>
+                )}
                 {role.links ? (
                   <div className="inline-links inline-links--spaced">
                     {role.links.map((link) => (
@@ -462,9 +550,12 @@ function HomePage({ navigateTo }) {
       <section className="content-section" id="contact">
         <SectionHeading icon={Mail} title="Contact" />
         <p className="contact-note">
-          Graduating May 2027 and seeking full-time AI/ML and software engineering
-          opportunities. Reach out anytime at{" "}
-          <a href={`mailto:${profile.email}`}>{profile.email}</a> or connect via{" "}
+          Graduating May 2027 (open to relocate) and seeking full-time{" "}
+          <strong>Forward Deployed Engineer (FDE)</strong>,{" "}
+          <strong>Software Engineer (SWE)</strong>,{" "}
+          <strong>Machine Learning</strong>, and <strong>AI Engineering</strong>{" "}
+          roles. Reach out at <a href={`mailto:${profile.email}`}>{profile.email}</a>{" "}
+          or connect via{" "}
           <a href={profile.linkedin} target="_blank" rel="noreferrer">
             LinkedIn
           </a>{" "}
@@ -480,65 +571,84 @@ function HomePage({ navigateTo }) {
 }
 
 function ProjectsPage() {
-  const [filter, setFilter] = useState("all");
+  const [roleFilter, setRoleFilter] = useState("all");
+  const [expandAll, setExpandAll] = useState(false);
 
   const filters = [
     { id: "all", label: `All (${projects.length})`, icon: Layers },
     {
-      id: "ai-systems",
-      label: `AI Systems & Agents (${projects.filter((p) => p.domain === "ai-systems").length})`,
-      icon: Bot,
+      id: "FDE",
+      label: `FDE (${projects.filter((p) => p.roles?.includes("FDE")).length})`,
+      icon: Compass,
     },
     {
-      id: "perception-ml",
-      label: `Perception & ML (${projects.filter((p) => p.domain === "perception-ml").length})`,
+      id: "SWE",
+      label: `SWE (${projects.filter((p) => p.roles?.includes("SWE")).length})`,
+      icon: Code2,
+    },
+    {
+      id: "ML",
+      label: `ML & Vision (${projects.filter((p) => p.roles?.includes("ML")).length})`,
       icon: Eye,
     },
     {
-      id: "software-web",
-      label: `3D & Software (${projects.filter((p) => p.domain === "software-web").length})`,
-      icon: Code2,
+      id: "AI",
+      label: `AI & Agents (${projects.filter((p) => p.roles?.includes("AI")).length})`,
+      icon: Bot,
     },
   ];
 
   const visibleProjects =
-    filter === "all"
+    roleFilter === "all"
       ? projects
-      : projects.filter((project) => project.domain === filter);
+      : projects.filter((project) => project.roles?.includes(roleFilter));
 
   return (
     <div className="page-stack">
       <header className="page-intro">
         <h1>Projects</h1>
         <p>
-          A chronological index of my AI systems, multimodal models, edge
-          deployments, 3D digital twins, and software builds. Click any title to
-          expand implementation details.
+          Selected engineering builds across AI systems, machine learning,
+          full-stack software, 3D digital twins, and benchmarks. Filter by role
+          or expand any entry for details.
         </p>
-        <div className="filter-bar" role="tablist" aria-label="Filter projects by domain">
-          {filters.map((item) => {
-            const Icon = item.icon;
-            const active = filter === item.id;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                className={`filter-btn ${active ? "filter-btn--active" : ""}`}
-                onClick={() => setFilter(item.id)}
-              >
-                <Icon size={13} />
-                {item.label}
-              </button>
-            );
-          })}
+        <div className="filter-toolbar">
+          <div className="filter-bar" role="tablist" aria-label="Filter projects by role">
+            {filters.map((item) => {
+              const Icon = item.icon;
+              const active = roleFilter === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  className={`filter-btn ${active ? "filter-btn--active" : ""}`}
+                  onClick={() => setRoleFilter(item.id)}
+                >
+                  <Icon size={13} />
+                  {item.label}
+                </button>
+              );
+            })}
+          </div>
+          <button
+            type="button"
+            className="expand-all-btn"
+            onClick={() => setExpandAll((prev) => !prev)}
+          >
+            {expandAll ? "Collapse all" : "Expand all"}
+          </button>
         </div>
       </header>
 
       <div className="editorial-list">
         {visibleProjects.map((project) => (
-          <ProjectRow key={project.title} project={project} />
+          <ProjectRow
+            key={project.title}
+            project={project}
+            forceExpanded={expandAll ? true : undefined}
+          />
         ))}
       </div>
     </div>
@@ -551,9 +661,8 @@ function HackathonsPage() {
       <header className="page-intro">
         <h1>Hackathons</h1>
         <p>
-          Competitions and sprint builds—from medical imaging VLMs and AI
-          learning platforms to conversational edge assistants, medical data
-          analysis, and IoT systems.
+          Rapid sprints and competitions—from medical VLMs and AI learning
+          platforms to edge speech assistants, healthcare analytics, and IoT.
         </p>
       </header>
 
@@ -665,14 +774,18 @@ function PostersPage() {
 
 function CVPage({ navigateTo }) {
   const cvTitles = [
-    "Co-Wingman - Edge AI & Real-Time Speech Anxiety Detection",
+    "AI Insight Reporter — Evidence-Grounded Local Analytics Platform",
+    "Co-Wingman — Edge AI & Real-Time Speech Anxiety Assistant",
+    "PRISM — Pre-Launch Product Risk & Failure Simulation Agent",
+    "RAMPART — Spatial Graph Neural Network for Solar Grid Alerts",
+    "HushGrid — 3D AeroAcoustic Data Center Digital Twin",
+    "FeedForward — AI Educational Discovery Platform",
+    "Medical Image Classification Using BiomedCLIP",
     "Hurricane Ian Flood Assessment Agent",
     "Adversarial Jailbreak Detection System for LLMs",
-    "PRISM - Product Risk Identification & Simulation Agent",
-    "Medical Image Classification Using BiomedCLIP",
-    "HushGrid - 3D AeroAcoustic Data Center Digital Twin",
-    "FeedForward - AI Educational Discovery Platform",
-    "RAMPART - Renewable Advection Mesh for Power Alert & Ramp Tracking",
+    "SurgiTwin — 3D Laparoscopic Surgical Dexterity Simulator",
+    "ClosetTwin — Gesture-Controlled Fashion Digital Twin",
+    "GeoAI-Act 2.0 — Multi-Agent Mobility Copilot",
   ];
   const selectedProjects = cvTitles
     .map((title) => projects.find((project) => project.title === title))
@@ -685,7 +798,7 @@ function CVPage({ navigateTo }) {
           <div>
             <h1>{profile.name}</h1>
             <p className="cv-top__role">
-              AI/ML Researcher &amp; Software Engineer · {profile.location}
+              Forward Deployed, Software, ML &amp; AI Engineer · {profile.location}
             </p>
           </div>
           <a
@@ -699,9 +812,9 @@ function CVPage({ navigateTo }) {
         </div>
 
         <p className="cv-top__summary">
-          AI systems graduate student and software engineer working across applied
-          research, production GenAI, multimodal systems, edge AI, and trustworthy
-          machine learning. Expected M.S. graduation in May 2027.
+          AI Systems graduate student (M.S. expected May 2027, GPA 3.89/4.0)
+          building production AI apps, full-stack web services, multimodal ML
+          pipelines, and edge deployments across cloud and GPU clusters.
         </p>
 
         <div className="profile-links">
@@ -743,11 +856,14 @@ function CVPage({ navigateTo }) {
       </section>
 
       <section className="content-section" id="experience">
-        <SectionHeading icon={Briefcase} title="Research & Engineering Experience" />
+        <SectionHeading icon={Briefcase} title="Work & Research Experience" />
         <div className="two-col-list">
           {experiences.map((item) => (
             <article className="two-col-row" key={`${item.date}-${item.title}`}>
-              <p className="two-col-row__date">{item.date}</p>
+              <div className="two-col-row__meta">
+                <p className="two-col-row__date">{item.date}</p>
+                <RoleBadges roles={item.roles} />
+              </div>
               <div className="two-col-row__body">
                 <h3>
                   {item.title} <span>· {item.organization}</span>
@@ -790,7 +906,7 @@ function CVPage({ navigateTo }) {
                 navigateTo("/projects");
               }}
             >
-              Complete archive <ArrowUpRight size={14} />
+              Complete archive ({projects.length}) <ArrowUpRight size={14} />
             </a>
           }
         />
@@ -893,21 +1009,27 @@ function CVPage({ navigateTo }) {
 
 export default function App() {
   const [currentPath, setCurrentPath] = useState(window.location.pathname);
+  const [currentSearch, setCurrentSearch] = useState(window.location.search);
   const [selectedImage, setSelectedImage] = useState(null);
   const normalizedPath = currentPath.replace(/\/$/, "") || "/";
   const currentPage =
     normalizedPath === "/projects"
       ? "projects"
-      : normalizedPath === "/hackathons"
-        ? "hackathons"
-        : normalizedPath === "/posters"
-          ? "posters"
-          : normalizedPath === "/cv"
-            ? "cv"
-            : "home";
+      : normalizedPath === "/demos"
+        ? "demos"
+        : normalizedPath === "/hackathons"
+          ? "hackathons"
+          : normalizedPath === "/posters"
+            ? "posters"
+            : normalizedPath === "/cv"
+              ? "cv"
+              : "home";
 
   useEffect(() => {
-    const handlePopState = () => setCurrentPath(window.location.pathname);
+    const handlePopState = () => {
+      setCurrentPath(window.location.pathname);
+      setCurrentSearch(window.location.search);
+    };
     window.addEventListener("popstate", handlePopState);
     return () => window.removeEventListener("popstate", handlePopState);
   }, []);
@@ -916,17 +1038,20 @@ export default function App() {
     const titles = {
       cv: `${profile.name} | Curriculum Vitae`,
       projects: `${profile.name} | Projects`,
+      demos: `${profile.name} | Interactive Demos`,
       hackathons: `${profile.name} | Hackathons`,
       posters: `${profile.name} | Research Posters`,
-      home: `${profile.name} | AI/ML Researcher`,
+      home: `${profile.name} | AI, ML, SWE & FDE`,
     };
     document.title = titles[currentPage];
   }, [currentPage]);
 
   const navigateTo = (path) => {
-    const [pathname, hash] = path.split("#");
+    const [pathAndQuery, hash] = path.split("#");
+    const [pathname, query] = pathAndQuery.split("?");
     window.history.pushState({}, "", path);
     setCurrentPath(pathname || "/");
+    setCurrentSearch(query ? `?${query}` : "");
 
     if (hash) {
       window.setTimeout(() => {
@@ -935,46 +1060,55 @@ export default function App() {
       return;
     }
 
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo(0, 0);
   };
 
+  const activeDemoSlug = new URLSearchParams(currentSearch).get("p") || "";
+
   return (
-    <ImageModalContext.Provider value={setSelectedImage}>
-      <div className="site-shell">
-        <TopNav currentPage={currentPage} navigateTo={navigateTo} />
-        <main className="site-main">
-          {currentPage === "projects" ? (
-            <ProjectsPage />
-          ) : currentPage === "hackathons" ? (
-            <HackathonsPage />
-          ) : currentPage === "posters" ? (
-            <PostersPage />
-          ) : currentPage === "cv" ? (
-            <CVPage navigateTo={navigateTo} />
-          ) : (
-            <HomePage navigateTo={navigateTo} />
-          )}
-        </main>
-        <footer className="site-footer">
-          <span>© 2026 {profile.name}</span>
-          <span>
-            <ImageIcon size={12} aria-hidden="true" />{" "}
-            <a
-              href="/posters"
-              onClick={(event) => {
-                event.preventDefault();
-                navigateTo("/posters");
-              }}
-            >
-              Research Posters
-            </a>
-          </span>
-        </footer>
-      </div>
-      <ImageLightbox
-        image={selectedImage}
-        onClose={() => setSelectedImage(null)}
-      />
-    </ImageModalContext.Provider>
+    <NavigationContext.Provider value={navigateTo}>
+      <ImageModalContext.Provider value={setSelectedImage}>
+        <div className="site-shell">
+          <TopNav currentPage={currentPage} navigateTo={navigateTo} />
+          <main className="site-main">
+            {currentPage === "projects" ? (
+              <ProjectsPage />
+            ) : currentPage === "demos" ? (
+              <DemosPage
+                activeSlug={activeDemoSlug}
+                onSelectSlug={(slug) => navigateTo(`/demos?p=${slug}`)}
+              />
+            ) : currentPage === "hackathons" ? (
+              <HackathonsPage />
+            ) : currentPage === "posters" ? (
+              <PostersPage />
+            ) : currentPage === "cv" ? (
+              <CVPage navigateTo={navigateTo} />
+            ) : (
+              <HomePage navigateTo={navigateTo} />
+            )}
+          </main>
+          <footer className="site-footer">
+            <span>© 2026 {profile.name}</span>
+            <span>
+              <ImageIcon size={12} aria-hidden="true" />{" "}
+              <a
+                href="/posters"
+                onClick={(event) => {
+                  event.preventDefault();
+                  navigateTo("/posters");
+                }}
+              >
+                Research Posters
+              </a>
+            </span>
+          </footer>
+        </div>
+        <ImageLightbox
+          image={selectedImage}
+          onClose={() => setSelectedImage(null)}
+        />
+      </ImageModalContext.Provider>
+    </NavigationContext.Provider>
   );
 }
