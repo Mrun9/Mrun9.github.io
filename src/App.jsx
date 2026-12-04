@@ -25,14 +25,12 @@ import {
   Menu,
   PenLine,
   Play,
-  Sparkles,
   Trophy,
   Users,
   Wrench,
   X,
 } from "lucide-react";
 import { createContext, useContext, useEffect, useState } from "react";
-import { DemosPage } from "./components/ProjectDemos";
 import {
   achievements,
   education,
@@ -49,7 +47,6 @@ import {
 } from "./data/portfolio";
 
 const ImageModalContext = createContext(() => {});
-const NavigationContext = createContext(() => {});
 
 function ImageLightbox({ image, onClose }) {
   useEffect(() => {
@@ -119,7 +116,6 @@ function TopNav({ currentPage, navigateTo }) {
   const navLinks = [
     { id: "home", label: "About", href: "/" },
     { id: "projects", label: "Projects", href: "/projects" },
-    { id: "demos", label: "Demos", href: "/demos" },
     { id: "hackathons", label: "Hackathons", href: "/hackathons" },
     { id: "posters", label: "Posters", href: "/posters" },
     { id: "cv", label: "CV", href: "/cv" },
@@ -212,22 +208,8 @@ function RoleBadges({ roles = [] }) {
 }
 
 function ProjectLinks({ project }) {
-  const navigateTo = useContext(NavigationContext);
-
   return (
     <span className="inline-links">
-      {project.interactiveDemo ? (
-        <a
-          href={`/demos?p=${project.interactiveDemo}`}
-          onClick={(event) => {
-            event.preventDefault();
-            navigateTo(`/demos?p=${project.interactiveDemo}`);
-          }}
-        >
-          <Sparkles size={13} />
-          Interactive Demo
-        </a>
-      ) : null}
       {project.website ? (
         <a href={project.website} target="_blank" rel="noreferrer">
           <Globe size={13} />
@@ -1009,27 +991,21 @@ function CVPage({ navigateTo }) {
 
 export default function App() {
   const [currentPath, setCurrentPath] = useState(window.location.pathname);
-  const [currentSearch, setCurrentSearch] = useState(window.location.search);
   const [selectedImage, setSelectedImage] = useState(null);
   const normalizedPath = currentPath.replace(/\/$/, "") || "/";
   const currentPage =
     normalizedPath === "/projects"
       ? "projects"
-      : normalizedPath === "/demos"
-        ? "demos"
-        : normalizedPath === "/hackathons"
-          ? "hackathons"
-          : normalizedPath === "/posters"
-            ? "posters"
-            : normalizedPath === "/cv"
-              ? "cv"
-              : "home";
+      : normalizedPath === "/hackathons"
+        ? "hackathons"
+        : normalizedPath === "/posters"
+          ? "posters"
+          : normalizedPath === "/cv"
+            ? "cv"
+            : "home";
 
   useEffect(() => {
-    const handlePopState = () => {
-      setCurrentPath(window.location.pathname);
-      setCurrentSearch(window.location.search);
-    };
+    const handlePopState = () => setCurrentPath(window.location.pathname);
     window.addEventListener("popstate", handlePopState);
     return () => window.removeEventListener("popstate", handlePopState);
   }, []);
@@ -1038,7 +1014,6 @@ export default function App() {
     const titles = {
       cv: `${profile.name} | Curriculum Vitae`,
       projects: `${profile.name} | Projects`,
-      demos: `${profile.name} | Interactive Demos`,
       hackathons: `${profile.name} | Hackathons`,
       posters: `${profile.name} | Research Posters`,
       home: `${profile.name} | AI, ML, SWE & FDE`,
@@ -1047,11 +1022,9 @@ export default function App() {
   }, [currentPage]);
 
   const navigateTo = (path) => {
-    const [pathAndQuery, hash] = path.split("#");
-    const [pathname, query] = pathAndQuery.split("?");
+    const [pathname, hash] = path.split("#");
     window.history.pushState({}, "", path);
     setCurrentPath(pathname || "/");
-    setCurrentSearch(query ? `?${query}` : "");
 
     if (hash) {
       window.setTimeout(() => {
@@ -1063,52 +1036,43 @@ export default function App() {
     window.scrollTo(0, 0);
   };
 
-  const activeDemoSlug = new URLSearchParams(currentSearch).get("p") || "";
-
   return (
-    <NavigationContext.Provider value={navigateTo}>
-      <ImageModalContext.Provider value={setSelectedImage}>
-        <div className="site-shell">
-          <TopNav currentPage={currentPage} navigateTo={navigateTo} />
-          <main className="site-main">
-            {currentPage === "projects" ? (
-              <ProjectsPage />
-            ) : currentPage === "demos" ? (
-              <DemosPage
-                activeSlug={activeDemoSlug}
-                onSelectSlug={(slug) => navigateTo(`/demos?p=${slug}`)}
-              />
-            ) : currentPage === "hackathons" ? (
-              <HackathonsPage />
-            ) : currentPage === "posters" ? (
-              <PostersPage />
-            ) : currentPage === "cv" ? (
-              <CVPage navigateTo={navigateTo} />
-            ) : (
-              <HomePage navigateTo={navigateTo} />
-            )}
-          </main>
-          <footer className="site-footer">
-            <span>© 2026 {profile.name}</span>
-            <span>
-              <ImageIcon size={12} aria-hidden="true" />{" "}
-              <a
-                href="/posters"
-                onClick={(event) => {
-                  event.preventDefault();
-                  navigateTo("/posters");
-                }}
-              >
-                Research Posters
-              </a>
-            </span>
-          </footer>
-        </div>
-        <ImageLightbox
-          image={selectedImage}
-          onClose={() => setSelectedImage(null)}
-        />
-      </ImageModalContext.Provider>
-    </NavigationContext.Provider>
+    <ImageModalContext.Provider value={setSelectedImage}>
+      <div className="site-shell">
+        <TopNav currentPage={currentPage} navigateTo={navigateTo} />
+        <main className="site-main">
+          {currentPage === "projects" ? (
+            <ProjectsPage />
+          ) : currentPage === "hackathons" ? (
+            <HackathonsPage />
+          ) : currentPage === "posters" ? (
+            <PostersPage />
+          ) : currentPage === "cv" ? (
+            <CVPage navigateTo={navigateTo} />
+          ) : (
+            <HomePage navigateTo={navigateTo} />
+          )}
+        </main>
+        <footer className="site-footer">
+          <span>© 2026 {profile.name}</span>
+          <span>
+            <ImageIcon size={12} aria-hidden="true" />{" "}
+            <a
+              href="/posters"
+              onClick={(event) => {
+                event.preventDefault();
+                navigateTo("/posters");
+              }}
+            >
+              Research Posters
+            </a>
+          </span>
+        </footer>
+      </div>
+      <ImageLightbox
+        image={selectedImage}
+        onClose={() => setSelectedImage(null)}
+      />
+    </ImageModalContext.Provider>
   );
 }

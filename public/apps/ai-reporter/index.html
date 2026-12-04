@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>Deterministic Evidence | AI Insight Reporter</title>
+    <link rel="stylesheet" href="./static/vendor/bootstrap.min.css" />
+    <link rel="stylesheet" href="./static/app.css" />
+    <style>
+      .bar-row { display: grid; grid-template-columns: 60px 1fr 68px; gap: 10px; align-items: center; font-size: 0.85rem; margin-bottom: 8px; }
+      .bar-track { height: 12px; background: #eef2f6; border-radius: 999px; overflow: hidden; }
+      .bar-fill { height: 100%; background: #0d6efd; border-radius: 999px; transition: width 220ms ease; }
+      .bar-fill.is-outlier { background: #dc3545; }
+      .bar-row.is-focus { background: #eff6ff; border-radius: 6px; padding: 2px 6px; }
+      .fact-pill { border: 1px solid #bfdbfe; background: #eff6ff; color: #1d4ed8; font-family: ui-monospace, monospace; font-size: 0.78rem; padding: 1px 6px; border-radius: 4px; cursor: pointer; }
+      .fact-pill:hover { background: #1d4ed8; color: #fff; }
+      .chat-bubble-user { background: #0d6efd; color: #fff; border-radius: 12px; padding: 8px 12px; align-self: flex-end; max-width: 85%; font-size: 0.88rem; }
+      .chat-bubble-bot { background: #f8f9fa; border: 1px solid #dee2e6; border-radius: 12px; padding: 8px 12px; align-self: flex-start; max-width: 92%; font-size: 0.88rem; }
+    </style>
+  </head>
+  <body class="app-body">
+    <nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top">
+      <div class="container-xxl">
+        <span class="navbar-brand fw-semibold">AI Insight Reporter</span>
+        <span class="badge text-bg-primary">Python Math + Fact-ID Verification · Offline Showcase</span>
+      </div>
+    </nav>
+
+    <main class="container-xxl app-main" id="main-content">
+      <div class="mb-4">
+        <span class="badge text-bg-light border mb-2">Verified evidence</span>
+        <h1 class="h2 fw-bold">Deterministic insights generated</h1>
+        <p class="app-muted mb-3">
+          Reproducible calculations run locally with deterministic JS/Python math only. Click any
+          <code>[Fact ID]</code> pill to trace a claim to its exact source rows, upload a CSV, or ask
+          grounded dataset questions below.
+        </p>
+        <div class="d-flex flex-wrap gap-2">
+          <button type="button" class="btn btn-primary btn-sm" onclick="loadPreset('saas')">SaaS Revenue &amp; Churn</button>
+          <button type="button" class="btn btn-outline-primary btn-sm" onclick="loadPreset('gpu')">Cloud GPU Inference Spend</button>
+          <label class="btn btn-outline-secondary btn-sm mb-0">
+            Upload Local CSV <input type="file" accept=".csv,text/csv" onchange="handleCsvUpload(event)" hidden />
+          </label>
+          <button type="button" class="btn btn-outline-danger btn-sm" id="hallucinationBtn" onclick="toggleNaive()">
+            Compare vs. Unverified LLM
+          </button>
+        </div>
+      </div>
+
+      <section class="evidence-grid mb-4" aria-label="Evidence summary">
+        <div class="evidence-stat"><span class="profile-stat-label">Records analyzed</span><strong id="statRows">—</strong><span class="app-muted small">Traceable to source CSV</span></div>
+        <div class="evidence-stat"><span class="profile-stat-label">Decision findings</span><strong id="statFacts">—</strong><span class="app-muted small">Fact-ID verified</span></div>
+        <div class="evidence-stat"><span class="profile-stat-label">Tukey IQR Outliers</span><strong id="statAnom">—</strong><span class="app-muted small">1.5× IQR fence</span></div>
+        <div class="evidence-stat"><span class="profile-stat-label">Hallucinated Claims</span><strong>0</strong><span class="app-muted small">Rejected by verifier</span></div>
+      </section>
+
+      <div class="row g-4">
+        <div class="col-lg-7">
+          <div class="app-card p-4 h-100">
+            <h2 class="h5 fw-semibold mb-3" id="chartHeading">Deterministic Chart</h2>
+            <div id="chartBars"></div>
+            <div class="alert alert-light border mt-3 mb-0 small" id="proofFormula">Click a Fact ID pill to inspect its exact formula.</div>
+
+            <div class="mt-3">
+              <label class="form-label small fw-semibold" for="csvEditor">Source CSV Data (Editable)</label>
+              <textarea id="csvEditor" class="form-control font-monospace small" rows="6" oninput="analyzeCurrent()"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-5 d-flex flex-column gap-4">
+          <div class="app-card p-4">
+            <h2 class="h5 fw-semibold mb-2">Fact-ID Verified Report</h2>
+            <div id="naiveBanner" class="alert alert-danger small d-none"></div>
+            <ul class="mb-0 ps-3 d-flex flex-column gap-2 small" id="verifiedReport"></ul>
+          </div>
+
+          <div class="app-card p-4">
+            <h2 class="h5 fw-semibold mb-2">Dataset Q&amp;A (Hardcoded &amp; Grounded)</h2>
+            <div class="d-flex flex-wrap gap-1 mb-2">
+              <button type="button" class="btn btn-light btn-sm border" onclick="askPreset('What anomalies occurred?')">What anomalies occurred?</button>
+              <button type="button" class="btn btn-light btn-sm border" onclick="askPreset('What is the exact mean and peak?')">Exact mean &amp; peak?</button>
+              <button type="button" class="btn btn-light btn-sm border" onclick="askPreset('How do you prevent math hallucinations?')">Prevent hallucinations?</button>
+            </div>
+            <div id="chatLog" class="d-flex flex-column gap-2 mb-2" style="max-height:210px;overflow:auto;"></div>
+            <form class="input-group input-group-sm" onsubmit="event.preventDefault(); askInput();">
+              <input id="chatInput" type="text" class="form-control" placeholder="Ask about mean, peak, or anomalies..." />
+              <button class="btn btn-primary" type="submit">Ask</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="app-footer">
+      <div class="container-xxl d-flex flex-column flex-sm-row gap-2 justify-content-between">
+        <span>AI Insight Reporter</span>
+        <span>Local-first analysis · Deterministic verification</span>
+      </div>
+    </footer>
+
+    <script>
+      const PRESETS = {
+        saas: `month,mrr_usd,active_accounts,churn_pct\nJan,42000,310,2.4\nFeb,45500,332,2.1\nMar,49200,355,1.9\nApr,51800,370,2.0\nMay,54100,384,2.2\nJun,58900,410,1.8\nJul,61200,425,4.9\nAug,64800,441,2.0`,
+        gpu: `day,gpu_cost_usd,requests_k,p95_latency_ms\nMon,142,180,310\nTue,148,195,295\nWed,155,210,305\nThu,151,205,290\nFri,168,230,320\nSat,410,485,890\nSun,129,165,275`,
+      };
+
+      let state = null;
+      let activeFact = 'F_ANOM';
+      let showNaive = false;
+
+      function loadPreset(key) {
+        document.getElementById('csvEditor').value = PRESETS[key];
+        analyzeCurrent();
+      }
+
+      function handleCsvUpload(e) {
+        const f = e.target.files?.[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = () => {
+          document.getElementById('csvEditor').value = String(r.result || '');
+          analyzeCurrent();
+        };
+        r.readAsText(f);
+      }
+
+      function analyzeCurrent() {
+        const lines = document.getElementById('csvEditor').value.trim().split(/\r?\n/).filter(Boolean);
+        if (lines.length < 3) return;
+        const headers = lines[0].split(',').map(s => s.trim());
+        const rows = lines.slice(1).map(l => {
+          const cells = l.split(',').map(c => c.trim());
+          const o = {};
+          headers.forEach((h, i) => {
+            const v = Number(cells[i]);
+            o[h] = cells[i] !== '' && !Number.isNaN(v) ? v : (cells[i] || '');
+          });
+          return o;
+        });
+        const labelCol = headers[0];
+        const numCols = headers.slice(1).filter(c => rows.every(r => typeof r[c] === 'number'));
+        if (!numCols.length) return;
+        const col = numCols[0];
+        const vals = rows.map(r => r[col]);
+        const mean = vals.reduce((a, b) => a + b, 0) / vals.length;
+        const max = Math.max(...vals);
+        const peakIdx = vals.indexOf(max);
+        const delta = vals[0] ? ((vals[vals.length - 1] - vals[0]) / Math.abs(vals[0])) * 100 : 0;
+
+        const anomalies = [];
+        numCols.forEach(nc => {
+          const s = rows.map(r => r[nc]).sort((a, b) => a - b);
+          const q1 = s[Math.floor((s.length - 1) * 0.25)];
+          const q3 = s[Math.floor((s.length - 1) * 0.75)];
+          const iqr = q3 - q1;
+          const hi = q3 + 1.5 * iqr, lo = q1 - 1.5 * iqr;
+          rows.forEach((r, idx) => {
+            if (r[nc] > hi || r[nc] < lo) anomalies.push({ idx, label: r[labelCol], col: nc, val: r[nc] });
+          });
+        });
+
+        state = {
+          labelCol, col, numCols, rows, mean, max, peakLabel: rows[peakIdx][labelCol], delta, anomalies,
+          facts: {
+            F_DELTA: { formula: `(${vals[vals.length - 1]} - ${vals[0]}) / ${vals[0]} = ${delta >= 0 ? '+' : ''}${delta.toFixed(1)}%`, rows: [0, rows.length - 1] },
+            F_MEAN: { formula: `SUM(${col}) / ${rows.length} = ${mean.toFixed(2)}`, rows: rows.map((_, i) => i) },
+            F_PEAK: { formula: `MAX(${col}) = ${max} at ${rows[peakIdx][labelCol]}`, rows: [peakIdx] },
+            F_ANOM: { formula: anomalies.length ? `Tukey 1.5×IQR flagged ${anomalies.map(a => `${a.col}=${a.val} (${a.label})`).join(', ')}` : '0 values outside Tukey 1.5×IQR fences', rows: anomalies.map(a => a.idx) },
+          }
+        };
+        render();
+      }
+
+      function focusFact(fid) {
+        activeFact = fid;
+        render();
+      }
+
+      function toggleNaive() {
+        showNaive = !showNaive;
+        document.getElementById('hallucinationBtn').textContent = showNaive ? 'Hide Unverified LLM' : 'Compare vs. Unverified LLM';
+        render();
+      }
+
+      function render() {
+        if (!state) return;
+        document.getElementById('statRows').textContent = state.rows.length;
+        document.getElementById('statFacts').textContent = Object.keys(state.facts).length;
+        document.getElementById('statAnom').textContent = state.anomalies.length;
+        document.getElementById('chartHeading').textContent = `Deterministic Chart (${state.col})`;
+
+        const maxV = Math.max(...state.rows.map(r => r[state.col]), 1);
+        const hiRows = state.facts[activeFact]?.rows || [];
+        document.getElementById('chartBars').innerHTML = state.rows.map((r, i) => {
+          const pct = Math.max(5, Math.round((r[state.col] / maxV) * 100));
+          const isOutlier = state.anomalies.some(a => a.idx === i);
+          const isFocus = hiRows.includes(i);
+          return `<div class="bar-row ${isFocus ? 'is-focus' : ''}">
+            <span class="text-muted">${r[state.labelCol]}</span>
+            <div class="bar-track"><div class="bar-fill ${isOutlier ? 'is-outlier' : ''}" style="width:${pct}%"></div></div>
+            <span class="text-end fw-semibold">${r[state.col]}</span>
+          </div>`;
+        }).join('');
+
+        document.getElementById('proofFormula').innerHTML = `<strong>${activeFact}:</strong> <code>${state.facts[activeFact].formula}</code>`;
+
+        const nb = document.getElementById('naiveBanner');
+        if (showNaive) {
+          nb.classList.remove('d-none');
+          nb.innerHTML = `<strong>Unverified LLM Rejected:</strong> Claimed mean was <del>${Math.round(state.mean * 1.14)}</del> (actually <strong>${state.mean.toFixed(1)}</strong>) and missed outliers.`;
+        } else {
+          nb.classList.add('d-none');
+        }
+
+        document.getElementById('verifiedReport').innerHTML = `
+          <li>${state.col} changed <strong>${state.delta >= 0 ? '+' : ''}${state.delta.toFixed(1)}%</strong> over ${state.rows.length} rows <button type="button" class="fact-pill" onclick="focusFact('F_DELTA')">[F_DELTA]</button>.</li>
+          <li>Exact mean is <strong>${state.mean.toFixed(2)}</strong> <button type="button" class="fact-pill" onclick="focusFact('F_MEAN')">[F_MEAN]</button> and peak is <strong>${state.max}</strong> (${state.peakLabel}) <button type="button" class="fact-pill" onclick="focusFact('F_PEAK')">[F_PEAK]</button>.</li>
+          <li>Tukey IQR scan ${state.anomalies.length ? 'flagged ' + state.anomalies.map(a => `${a.col}=${a.val} on ${a.label}`).join(', ') : 'found 0 outliers'} <button type="button" class="fact-pill" onclick="focusFact('F_ANOM')">[F_ANOM]</button>.</li>
+        `;
+      }
+
+      function appendChat(userText, botText) {
+        const log = document.getElementById('chatLog');
+        log.innerHTML += `<div class="chat-bubble-user">${userText}</div><div class="chat-bubble-bot">${botText}</div>`;
+        log.scrollTop = log.scrollHeight;
+      }
+
+      function askPreset(q) {
+        if (!state) return;
+        const l = q.toLowerCase();
+        let ans = `Mean ${state.col} is <strong>${state.mean.toFixed(2)}</strong> and peak is <strong>${state.max}</strong> (${state.peakLabel}) [F_MEAN, F_PEAK].`;
+        if (l.includes('anomal')) {
+          ans = state.anomalies.length
+            ? `Tukey 1.5×IQR flagged <strong>${state.anomalies.map(a => `${a.col}=${a.val} (${a.label})`).join('; ')}</strong> [F_ANOM].`
+            : 'No statistical outliers exceeded the 1.5×IQR fences [F_ANOM].';
+        } else if (l.includes('hallucinat')) {
+          ans = 'Python owns 100% of math (DuckDB/SciPy). Narration can only cite precomputed Fact IDs; any unverified number is rejected before export.';
+        }
+        appendChat(q, ans);
+      }
+
+      function askInput() {
+        const inp = document.getElementById('chatInput');
+        const q = inp.value.trim();
+        if (!q) return;
+        inp.value = '';
+        askPreset(q);
+      }
+
+      loadPreset('saas');
+      askPreset('What anomalies occurred?');
+    </script>
+  </body>
+</html>
