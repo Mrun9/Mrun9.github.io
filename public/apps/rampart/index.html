@@ -54,7 +54,22 @@
       .fig-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
       .map-wrap { position: relative; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: #0f172a; }
       #map { width: 100%; height: 500px; }
-      .alert-pill { position: absolute; top: 14px; right: 14px; z-index: 1000; background: rgba(15, 23, 42, 0.92); color: #fff; padding: 10px 15px; border-radius: 10px; border: 1px solid rgba(56, 189, 248, 0.45); backdrop-filter: blur(6px); font-size: 0.8rem; box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
+      .alert-pill { position: absolute; top: 14px; right: 14px; z-index: 1000; background: rgba(15, 23, 42, 0.92); color: #fff; padding: 10px 15px; border-radius: 10px; border: 1px solid rgba(56, 189, 248, 0.45); backdrop-filter: blur(6px); font-size: 0.8rem; box-shadow: 0 4px 12px rgba(0,0,0,0.3); max-width: 270px; }
+      .map-legend { position: absolute; bottom: 12px; left: 12px; z-index: 1000; background: rgba(15, 23, 42, 0.90); color: #f8fafc; padding: 8px 11px; border-radius: 8px; border: 1px solid rgba(148, 163, 184, 0.35); backdrop-filter: blur(6px); font-size: 0.74rem; display: flex; flex-wrap: wrap; gap: 8px 12px; max-width: calc(100% - 24px); pointer-events: none; }
+      .leg-item { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+      .leg-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+      .leg-shadow { width: 14px; height: 10px; border-radius: 3px; background: rgba(15, 23, 42, 0.85); border: 1.5px dashed #38bdf8; display: inline-block; flex-shrink: 0; }
+      .leg-line { width: 14px; height: 3px; background: #38bdf8; border-radius: 2px; display: inline-block; flex-shrink: 0; }
+      .preset-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; align-items: center; }
+      .preset-btn { background: #fff; border: 1px solid #cbd5e1; color: var(--ink); border-radius: 999px; padding: 5px 11px; font-size: 0.78rem; font-weight: 600; cursor: pointer; }
+      .preset-btn:hover { border-color: var(--blue); background: #f8fafc; }
+      .preset-btn.active { background: #0f172a; color: #fff; border-color: #0f172a; }
+      .story-banner { border-radius: 8px; padding: 10px 14px; font-size: 0.84rem; margin-bottom: 12px; border: 1px solid #bfdbfe; background: #eff6ff; color: #1e3a8a; line-height: 1.45; }
+      .story-banner.warn { border-color: #fde68a; background: #fffbeb; color: #92400e; }
+      .story-banner.alert { border-color: #fecaca; background: #fef2f2; color: #991b1b; }
+      .cloud-tag { display: inline-block; width: max-content; transform: translate(-50%, -50%); background: rgba(15, 23, 42, 0.94); color: #7dd3fc; border: 1.5px solid #38bdf8; border-radius: 6px; padding: 4px 10px; font-size: 11px; font-weight: 700; white-space: nowrap; box-shadow: 0 3px 10px rgba(0,0,0,0.55); }
+      .target-tag { display: inline-block; width: max-content; transform: translate(-50%, -100%); background: rgba(6, 78, 59, 0.95); color: #ecfdf5; border: 1.5px solid #34d399; border-radius: 6px; padding: 4px 10px; font-size: 11px; font-weight: 700; white-space: nowrap; box-shadow: 0 3px 10px rgba(0,0,0,0.55); }
+      .target-tag.under-cloud { background: rgba(127, 29, 29, 0.94); color: #fef2f2; border-color: #f87171; }
       .action-btn { width: 100%; text-align: left; background: #fff; border: 1px solid #cbd5e1; border-radius: 7px; padding: 10px 12px; font-size: 0.86rem; font-weight: 600; color: var(--ink); cursor: pointer; margin-bottom: 8px; }
       .action-btn:hover { border-color: var(--blue); background: #f8fafc; }
       .play-btn { background: #0f172a; color: #fff; border: 0; border-radius: 6px; padding: 6px 12px; font-size: 0.82rem; font-weight: 600; cursor: pointer; white-space: nowrap; }
@@ -148,16 +163,28 @@
 
           <div class="scada-grid">
             <div>
-              <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
+              <div class="preset-bar">
                 <button type="button" class="play-btn" id="playBtn" onclick="togglePlay()">▶ Play Storm</button>
-                <div class="slider-wrap" style="flex:1;margin-bottom:0;">
-                  <label><span>Held-Out Test Window (10-min intervals · Real PyTorch Inference)</span><span id="timeVal">+140 min</span></label>
-                  <input id="timeSlider" type="range" min="0" max="19" step="1" value="14" oninput="stopAndSetStep(this.value)" />
-                </div>
+                <button type="button" class="preset-btn" data-step="6" onclick="stopAndSetStep(6)">① Clear Sky (+60m)</button>
+                <button type="button" class="preset-btn active" data-step="14" onclick="stopAndSetStep(14)">② GNN Early Alert (+140m · 40m Lead)</button>
+                <button type="button" class="preset-btn" data-step="18" onclick="stopAndSetStep(18)">③ Cloud Hits Target (+180m)</button>
               </div>
+              <div class="slider-wrap" style="margin-bottom:8px;">
+                <label><span>Held-Out Storm Timeline (10-min steps · Real PyTorch Rollout)</span><span id="timeVal">+140 min</span></label>
+                <input id="timeSlider" type="range" min="0" max="19" step="1" value="14" oninput="stopAndSetStep(this.value)" />
+              </div>
+              <div class="story-banner alert" id="storyBanner">Loading storm sequence...</div>
               <div class="map-wrap">
                 <div id="map"></div>
                 <div class="alert-pill" id="alertPill"></div>
+                <div class="map-legend">
+                  <span class="leg-item"><span class="leg-shadow"></span> Cloud Shadow (P &lt; 75%)</span>
+                  <span class="leg-item"><span class="leg-dot" style="background:#eab308;"></span> Sunny Station</span>
+                  <span class="leg-item"><span class="leg-dot" style="background:#f97316;"></span> GNN Ramp Risk</span>
+                  <span class="leg-item"><span class="leg-dot" style="background:#ef4444;"></span> Shaded (&lt;65%)</span>
+                  <span class="leg-item"><span class="leg-dot" style="background:#10b981;border:2px solid #fff;"></span> Target #93</span>
+                  <span class="leg-item"><span class="leg-line"></span> GNN Message Wave</span>
+                </div>
               </div>
 
               <div class="model-card" style="margin-top:14px;margin-bottom:0;">
@@ -203,6 +230,12 @@
             <div class="map-wrap">
               <div id="sandboxMap" style="width:100%;height:540px;"></div>
               <div class="alert-pill" id="sandboxPill"></div>
+              <div class="map-legend">
+                <span class="leg-item"><span class="leg-shadow"></span> Simulated Cloud Shadow</span>
+                <span class="leg-item"><span class="leg-dot" style="background:#eab308;"></span> Clear Farm</span>
+                <span class="leg-item"><span class="leg-dot" style="background:#ef4444;"></span> Shaded Farm</span>
+                <span class="leg-item"><span class="leg-dot" style="background:#10b981;border:2px solid #fff;"></span> Target Farm</span>
+              </div>
             </div>
           </div>
         </section>
@@ -415,11 +448,108 @@
         renderDispatch();
       }
 
+      function buildCloudShadowOverlay(frame, nodes, latMin, latMax, lonMin, lonMax) {
+        const padLat = (latMax - latMin) * 0.16;
+        const padLon = (lonMax - lonMin) * 0.16;
+        const bLatMin = latMin - padLat, bLatMax = latMax + padLat;
+        const bLonMin = lonMin - padLon, bLonMax = lonMax + padLon;
+
+        const W = 160, H = 130;
+        const canvas = document.createElement('canvas');
+        canvas.width = W; canvas.height = H;
+        const ctx = canvas.getContext('2d');
+        const img = ctx.createImageData(W, H);
+        const shadeGrid = new Float32Array(W * H);
+
+        // Precompute station pixel coords & observed dense cloud drop (below 0.72 solar output)
+        const sx = new Float32Array(nodes.length);
+        const sy = new Float32Array(nodes.length);
+        const drop = new Float32Array(nodes.length);
+        let shadedCount = 0;
+        let sumLat = 0, sumLon = 0, sumW = 0;
+        for (let i = 0; i < nodes.length; i++) {
+          const lat = latMin + nodes[i][1] * (latMax - latMin);
+          const lon = lonMin + nodes[i][0] * (lonMax - lonMin);
+          sx[i] = ((lon - bLonMin) / (bLonMax - bLonMin)) * (W - 1);
+          sy[i] = ((bLatMax - lat) / (bLatMax - bLatMin)) * (H - 1);
+          const d = Math.max(0, 0.72 - frame.p_now[i]);
+          drop[i] = d;
+          if (frame.p_now[i] < 0.72) {
+            shadedCount++;
+            const w = Math.max(0.05, d);
+            sumLat += lat * w;
+            sumLon += lon * w;
+            sumW += w;
+          }
+        }
+
+        // Gaussian-attenuated IDW so cloud shadow forms organic billowing lobes & fades cleanly at storm perimeter
+        for (let py = 0; py < H; py++) {
+          for (let px = 0; px < W; px++) {
+            let num = 0, den = 0, maxProx = 0;
+            for (let i = 0; i < nodes.length; i++) {
+              const dx = px - sx[i];
+              const dy = py - sy[i];
+              const dist2 = dx * dx + dy * dy;
+              const prox = Math.exp(-dist2 / 150.0);
+              if (prox > maxProx) maxProx = prox;
+              const w = prox / (dist2 + 12.0);
+              num += w * drop[i];
+              den += w;
+            }
+            const avgDrop = den > 0 ? (num / den) * Math.min(1, maxProx * 1.45) : 0;
+            shadeGrid[py * W + px] = avgDrop;
+          }
+        }
+
+        // Paint high-contrast dark indigo storm cloud shadow + subtle mist core + glowing cyan storm front border
+        const thr = 0.055;
+        for (let py = 0; py < H; py++) {
+          for (let px = 0; px < W; px++) {
+            const val = shadeGrid[py * W + px];
+            if (val <= thr * 0.75) continue;
+            const k = (py * W + px) * 4;
+            const isRim = val >= thr && val <= thr * 1.85 && (
+              (px > 0 && shadeGrid[py * W + (px - 1)] < thr) ||
+              (px < W - 1 && shadeGrid[py * W + (px + 1)] < thr) ||
+              (py > 0 && shadeGrid[(py - 1) * W + px] < thr) ||
+              (py < H - 1 && shadeGrid[(py + 1) * W + px] < thr)
+            );
+            if (isRim) {
+              img.data[k] = 56;
+              img.data[k + 1] = 189;
+              img.data[k + 2] = 248;
+              img.data[k + 3] = 245;
+            } else {
+              const strength = Math.min(1, Math.max(0, (val - thr * 0.75) / 0.34));
+              // Cool deep storm-navy shadow with lighter slate cloud mist over thickest convective cores
+              const mist = Math.max(0, strength - 0.55) / 0.45;
+              img.data[k] = Math.round(10 + 48 * mist);
+              img.data[k + 1] = Math.round(16 + 64 * mist);
+              img.data[k + 2] = Math.round(40 + 82 * mist);
+              img.data[k + 3] = Math.round(70 + 150 * Math.pow(strength, 0.75));
+            }
+          }
+        }
+        ctx.putImageData(img, 0, 0);
+
+        return {
+          url: canvas.toDataURL(),
+          bounds: [[bLatMin, bLonMin], [bLatMax, bLonMax]],
+          shadedCount,
+          centroid: sumW > 0 ? [sumLat / sumW, sumLon / sumW] : null
+        };
+      }
+
       function renderScada() {
         if (!rollout || !mapScada || opMode !== 'scada') return;
         const frame = rollout.frames[stepIdx];
         const tIdx = rollout.target_station;
         document.getElementById('timeVal').textContent = `+${frame.minutes} min (test window t=${frame.t_idx})`;
+        document.getElementById('timeSlider').value = stepIdx;
+        document.querySelectorAll('.preset-btn').forEach(btn => {
+          btn.classList.toggle('active', Number(btn.dataset.step) === stepIdx);
+        });
 
         layerScada.clearLayers();
         const c = CORRIDORS[selectedCorridor];
@@ -431,19 +561,45 @@
           lonMin + nx * (lonMax - lonMin),
         ]);
 
-        // Draw real 685 edges colored by real MeshBlock edge message magnitude
+        // 1. Render actual interpolated Cloud Shadow directly from 137 real station drops
+        const cloud = buildCloudShadowOverlay(frame, rollout.nodes, latMin, latMax, lonMin, lonMax);
+        if (cloud.shadedCount > 0) {
+          L.imageOverlay(cloud.url, cloud.bounds, { opacity: 0.92, interactive: false }).addTo(layerScada);
+          if (cloud.centroid) {
+            const targetGeo = geo[tIdx];
+            const midLat = cloud.centroid[0] + (targetGeo[0] - cloud.centroid[0]) * 0.45;
+            const midLon = cloud.centroid[1] + (targetGeo[1] - cloud.centroid[1]) * 0.45;
+            // Advection direction vector from storm centroid toward Target #93
+            L.polyline([cloud.centroid, [midLat, midLon]], {
+              color: '#38bdf8', weight: 3, opacity: 0.9, dashArray: '8, 6'
+            }).addTo(layerScada);
+            L.marker(cloud.centroid, {
+              interactive: false,
+              icon: L.divIcon({
+                className: '',
+                html: `<div class="cloud-tag">☁️ CLOUD SHADOW (${cloud.shadedCount} stations &lt;72%)</div>`,
+                iconSize: null,
+                iconAnchor: [0, 0]
+              })
+            }).addTo(layerScada);
+          }
+        }
+
+        // 2. Draw real 685 edges: glowing cyan for active GNN message passing ahead of cloud, faint grey for idle
         rollout.edges.forEach(([s, r], eIdx) => {
           const mag = frame.edge_mag[eIdx];
-          const isHot = mag >= 0.48 || frame.p_now[s] < 0.72;
+          const srcShaded = frame.p_now[s] < 0.75;
+          const dstWarned = frame.gnn_r_prob[r] >= 0.45 || frame.p_now[r] < 0.75;
+          const activeMsg = mag >= 0.48 && (srcShaded || dstWarned);
           L.polyline([geo[s], geo[r]], {
-            color: isHot ? '#ef4444' : '#94a3b8',
-            weight: isHot ? 1.2 + mag * 1.4 : 0.7,
-            opacity: isHot ? Math.min(0.92, 0.35 + mag * 0.6) : 0.3,
-            dashArray: isHot ? null : '3, 4'
+            color: activeMsg ? '#38bdf8' : '#94a3b8',
+            weight: activeMsg ? 1.4 + mag * 1.4 : 0.65,
+            opacity: activeMsg ? Math.min(0.95, 0.45 + mag * 0.55) : 0.22,
+            dashArray: activeMsg ? null : '2, 4'
           }).addTo(layerScada);
         });
 
-        // Draw real 137 stations using real dataset P(t) + real GNN outputs
+        // 3. Draw real 137 stations using real dataset P(t) + real GNN outputs
         geo.forEach(([lat, lon], idx) => {
           const isTarget = idx === tIdx;
           const pNow = frame.p_now[idx];
@@ -455,14 +611,14 @@
           const gnnAlert = gProb >= 0.5;
 
           const fill = isTarget ? '#10b981' : (collapsed ? '#ef4444' : (gnnAlert ? '#f97316' : '#eab308'));
-          const stroke = isTarget ? '#047857' : (collapsed ? '#7f1d1d' : '#854d0e');
+          const stroke = isTarget ? '#ffffff' : (collapsed ? '#7f1d1d' : '#854d0e');
 
           L.circleMarker([lat, lon], {
-            radius: isTarget ? 9 : (collapsed || gnnAlert ? 6 : 4.5),
+            radius: isTarget ? 10 : (collapsed ? 5.8 : (gnnAlert ? 5.5 : 4.2)),
             color: stroke,
-            weight: isTarget ? 3 : 1.5,
+            weight: isTarget ? 3 : 1.2,
             fillColor: fill,
-            fillOpacity: 0.95,
+            fillOpacity: 0.96,
           }).addTo(layerScada).bindPopup(
             `<b>${c.name_prefix} #${idx}${isTarget ? ' (TARGET)' : ''}</b><br>` +
             `Observed P(t): <b>${Math.round(pNow * 100)}%</b> | True P(t+40m): <b>${Math.round(frame.p_true_future[idx] * 100)}%</b><br>` +
@@ -471,11 +627,42 @@
           );
         });
 
-        const gProbT = frame.gnn_r_prob[tIdx];
+        // Permanent crisp label badge anchored just above Target Station #93
+        const tgtP = Math.round(frame.p_now[tIdx] * 100);
+        const tgtG = frame.gnn_r_prob[tIdx];
+        const tgtUnderCloud = tgtP < 65;
+        L.marker([geo[tIdx][0] + (latMax - latMin) * 0.045, geo[tIdx][1]], {
+          interactive: false,
+          icon: L.divIcon({
+            className: '',
+            html: `<div class="target-tag ${tgtUnderCloud ? 'under-cloud' : ''}">🎯 Target #${tIdx}: ${tgtP}% sun${tgtUnderCloud ? ' · SHADED' : (tgtG >= 0.5 ? ' · GNN ALERT!' : '')}</div>`,
+            iconSize: null,
+            iconAnchor: [0, 0]
+          })
+        }).addTo(layerScada);
+
+        // Plain-English live story banner
+        const storyEl = document.getElementById('storyBanner');
+        const tgtL = Math.round(frame.lstm_r_prob[tIdx] * 100);
+        const tgtGp = Math.round(tgtG * 100);
+        if (cloud.shadedCount === 0) {
+          storyEl.className = 'story-banner';
+          storyEl.innerHTML = `☀️ <b>+${frame.minutes} min — Clear Sky:</b> All 137 stations are in sunlight (Target #${tIdx} at <b>${tgtP}%</b>). Press <b>▶ Play Storm</b> or jump to <b>② +140m</b> to see the storm shadow enter from the Southwest.`;
+        } else if (tgtG >= 0.5 && tgtP >= 70) {
+          storyEl.className = 'story-banner alert';
+          storyEl.innerHTML = `🚨 <b>+${frame.minutes} min — GNN Early Warning (${cloud.shadedCount} upstream stations under cloud):</b> The dark cloud shadow is still Southwest of Target #${tIdx} (which reads <b>${tgtP}% sun</b>), but <b>cyan GNN messages</b> propagate ahead along the sensor graph and trigger a <b>${tgtGp}% ramp alert 40 min before</b> Target collapses. Isolated LSTM only sees local sun (${tgtL}%) and misses it.`;
+        } else if (tgtUnderCloud) {
+          storyEl.className = 'story-banner warn';
+          storyEl.innerHTML = `⛈️ <b>+${frame.minutes} min — Cloud Front Reached Target #${tIdx}:</b> The storm shadow has arrived over the eastern stations—Target #${tIdx} dropped to <b>${tgtP}%</b>, confirming the ramp MeshGraphNet warned about at +140 min.`;
+        } else {
+          storyEl.className = 'story-banner';
+          storyEl.innerHTML = `🌤️ <b>+${frame.minutes} min — Storm Entering Corridor:</b> Dark cloud shadow has dropped <b>${cloud.shadedCount}</b> Southwest stations below 75% MW while Target #${tIdx} remains sunny (<b>${tgtP}%</b>). Scrub forward to <b>+140 min</b> to watch the GNN alert fire early.`;
+        }
+
         document.getElementById('alertPill').innerHTML = `
           <div style="font-weight:700;color:#38bdf8;margin-bottom:2px;">⚡ Real PyTorch Inference (${c.grid_name.split(' ')[0]})</div>
-          <div>Step: <b style="color:#4ade80;">+${frame.minutes} min</b> | Target #${tIdx} Now: <b>${Math.round(frame.p_now[tIdx] * 100)}%</b></div>
-          <div>MeshGraphNet Ramp Prob: <b style="color:${gProbT >= 0.5 ? '#f87171' : '#f59e0b'};">${(gProbT * 100).toFixed(0)}%</b> ${gProbT >= 0.5 ? '(ALERT ACTIVE)' : ''}</div>
+          <div>Step: <b style="color:#4ade80;">+${frame.minutes} min</b> | Shaded Farms: <b>${cloud.shadedCount}/137</b></div>
+          <div>Target #${tIdx} Sun: <b>${tgtP}%</b> | GNN Alert: <b style="color:${tgtG >= 0.5 ? '#f87171' : '#f59e0b'};">${tgtGp}%</b></div>
         `;
 
         renderTraceSvg();
@@ -592,8 +779,20 @@
             color: a.inCloud ? '#ef4444' : '#94a3b8', weight: a.inCloud ? 2 : 0.7, opacity: a.inCloud ? 0.85 : 0.35
           }).addTo(layerSandbox);
         });
+        L.polygon(buildCloudPolygon(sLat, sLon, sRad * 1.18), {
+          color: '#7dd3fc', weight: 1.5, fillColor: '#0f172a', fillOpacity: 0.32, dashArray: '4, 6'
+        }).addTo(layerSandbox);
         L.polygon(buildCloudPolygon(sLat, sLon, sRad), {
-          color: '#38bdf8', weight: 2, fillColor: '#334155', fillOpacity: 0.45, dashArray: '5, 6'
+          color: '#38bdf8', weight: 2.5, fillColor: '#0f172a', fillOpacity: 0.62, dashArray: '6, 5'
+        }).addTo(layerSandbox);
+        L.marker([sLat, sLon], {
+          interactive: false,
+          icon: L.divIcon({
+            className: '',
+            html: `<div class="cloud-tag">☁️ CLOUD SHADOW (${sRad} km)</div>`,
+            iconSize: null,
+            iconAnchor: [0, 0]
+          })
         }).addTo(layerSandbox);
         stations.forEach(st => {
           L.circleMarker([st.lat, st.lon], {
