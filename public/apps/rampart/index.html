@@ -48,18 +48,24 @@
       .kpi small { display: block; color: var(--muted); font-size: 0.78rem; }
       .kpi strong { display: block; font-size: 1.55rem; font-weight: 700; margin: 2px 0; }
       .kpi span { font-size: 0.76rem; color: #16a34a; font-weight: 600; }
-      .scada-grid { display: grid; grid-template-columns: 2.3fr 1.1fr; gap: 20px; align-items: start; }
+      .scada-grid { display: grid; grid-template-columns: 2.2fr 1.15fr; gap: 20px; align-items: start; }
       .sandbox-grid { display: grid; grid-template-columns: 1fr 2.2fr; gap: 20px; align-items: start; }
       .roi-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 22px; align-items: start; }
       .fig-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
       .map-wrap { position: relative; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: #0f172a; }
-      #map { width: 100%; height: 540px; }
-      .alert-pill { position: absolute; top: 14px; right: 14px; z-index: 1000; background: rgba(15, 23, 42, 0.90); color: #fff; padding: 10px 15px; border-radius: 10px; border: 1px solid rgba(56, 189, 248, 0.45); backdrop-filter: blur(6px); font-size: 0.8rem; box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
+      #map { width: 100%; height: 500px; }
+      .alert-pill { position: absolute; top: 14px; right: 14px; z-index: 1000; background: rgba(15, 23, 42, 0.92); color: #fff; padding: 10px 15px; border-radius: 10px; border: 1px solid rgba(56, 189, 248, 0.45); backdrop-filter: blur(6px); font-size: 0.8rem; box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
       .action-btn { width: 100%; text-align: left; background: #fff; border: 1px solid #cbd5e1; border-radius: 7px; padding: 10px 12px; font-size: 0.86rem; font-weight: 600; color: var(--ink); cursor: pointer; margin-bottom: 8px; }
       .action-btn:hover { border-color: var(--blue); background: #f8fafc; }
+      .play-btn { background: #0f172a; color: #fff; border: 0; border-radius: 6px; padding: 6px 12px; font-size: 0.82rem; font-weight: 600; cursor: pointer; white-space: nowrap; }
       .slider-wrap { margin-bottom: 12px; }
       .slider-wrap label { display: flex; justify-content: space-between; font-size: 0.84rem; font-weight: 600; margin-bottom: 4px; }
       .slider-wrap input[type="range"] { width: 100%; accent-color: #ef4444; }
+      .model-card { background: #f8fafc; border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; margin-bottom: 12px; }
+      .model-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+      .model-pill { background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; font-size: 0.8rem; }
+      .model-pill.hit { border-color: #2563eb; background: #eff6ff; }
+      .model-pill.miss { border-color: #cbd5e1; }
       table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin-bottom: 18px; }
       th, td { border: 1px solid var(--line); padding: 9px 11px; text-align: left; }
       th { background: #f8fafc; font-weight: 700; }
@@ -69,7 +75,7 @@
       figcaption { font-size: 0.8rem; color: var(--muted); margin-top: 8px; }
       @media (max-width: 960px) {
         .layout { grid-template-columns: 1fr; }
-        .corridor-row, .kpis, .scada-grid, .sandbox-grid, .roi-grid, .fig-grid { grid-template-columns: 1fr; }
+        .corridor-row, .kpis, .scada-grid, .sandbox-grid, .roi-grid, .fig-grid, .model-row { grid-template-columns: 1fr; }
       }
     </style>
   </head>
@@ -89,7 +95,7 @@
         <div>
           <label>Operational Mode:</label>
           <div class="radio-group" id="opModes">
-            <label class="radio-item active"><input type="radio" name="opMode" value="scada" checked onchange="setMode('scada')" /> 📡 Live SCADA / Replay Stream</label>
+            <label class="radio-item active"><input type="radio" name="opMode" value="scada" checked onchange="setMode('scada')" /> 📡 Live Model Inference Replay</label>
             <label class="radio-item"><input type="radio" name="opMode" value="sandbox" onchange="setMode('sandbox')" /> 🧪 'What-If' Digital Twin Sandbox</label>
             <label class="radio-item"><input type="radio" name="opMode" value="roi" onchange="setMode('roi')" /> 🌱 Decarbonization &amp; Economic ROI</label>
             <label class="radio-item"><input type="radio" name="opMode" value="bench" onchange="setMode('bench')" /> 📊 Benchmark &amp; Poster Deliverables</label>
@@ -127,58 +133,71 @@
         </div>
 
         <section class="kpis">
-          <div class="kpi"><small>Advance Alert Lead Time</small><strong>40 Minutes</strong><span>↑ +40 min (DeepMind MeshGraphNet)</span></div>
-          <div class="kpi"><small>Model Inference Latency</small><strong>23.4 ms</strong><span>↑ Continuous Real-Time Feeds</span></div>
-          <div class="kpi"><small>False Alarm Rate</small><strong>9.48% FAR</strong><span>↓ -41.4% vs Single-Station LSTM</span></div>
-          <div class="kpi"><small>Avoided Gas Peaker CO₂</small><strong>182.2 Tons/Day</strong><span id="kpiFreq">Nominal Freq: 60.00 Hz</span></div>
+          <div class="kpi"><small>Advance Alert Lead Time</small><strong>27.8–40 Min</strong><span>↑ DeepMind MeshGraphNet Lookahead</span></div>
+          <div class="kpi"><small>Test Split Continuous MAE</small><strong>0.0359</strong><span>↓ vs 0.0437 Single-Station LSTM</span></div>
+          <div class="kpi"><small>False Alarm Rate</small><strong>9.48% FAR</strong><span>↓ -41.4% vs 50.92% LSTM</span></div>
+          <div class="kpi"><small>Avoided Gas Peaker CO₂</small><strong>166.7 Tons/Day</strong><span id="kpiFreq">Nominal Freq: 60.00 Hz</span></div>
         </section>
 
         <hr class="divider" style="margin-bottom:20px;" />
 
-        <!-- MODE 1 & 2 MAP CONTAINER -->
+        <!-- MODE 1: REAL CHECKPOINT INFERENCE REPLAY -->
         <section id="mode-scada">
-          <h2 class="section-title" id="scadaHeading">📡 Real-Time Telemetry Stream</h2>
+          <h2 class="section-title" id="scadaHeading">📡 Real Checkpoint Inference Replay</h2>
           <p id="scadaDesc" style="color:var(--muted);font-size:0.9rem;margin-top:0;"></p>
+
           <div class="scada-grid">
             <div>
-              <div class="slider-wrap">
-                <label><span>Timeline Step (10-minute intervals)</span><span id="timeVal">40 min</span></label>
-                <input id="timeSlider" type="range" min="0" max="160" step="10" value="40" oninput="onTimeChange(this.value)" />
+              <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
+                <button type="button" class="play-btn" id="playBtn" onclick="togglePlay()">▶ Play Storm</button>
+                <div class="slider-wrap" style="flex:1;margin-bottom:0;">
+                  <label><span>Held-Out Test Window (10-min intervals · Real PyTorch Inference)</span><span id="timeVal">+140 min</span></label>
+                  <input id="timeSlider" type="range" min="0" max="19" step="1" value="14" oninput="stopAndSetStep(this.value)" />
+                </div>
               </div>
               <div class="map-wrap">
                 <div id="map"></div>
                 <div class="alert-pill" id="alertPill"></div>
               </div>
+
+              <div class="model-card" style="margin-top:14px;margin-bottom:0;">
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
+                  <strong style="font-size:0.88rem;" id="traceHeading">Target Station #93 · Predicted MW vs. True Future Output (+40 min horizon)</strong>
+                  <span style="font-size:0.76rem;color:var(--muted);">Yellow = Observed P(t) · Slate = True P(t+40m) · Blue = MeshGraphNet · Red = LSTM</span>
+                </div>
+                <svg id="traceSvg" viewBox="0 0 640 135" style="width:100%;height:auto;display:block;"></svg>
+              </div>
             </div>
+
             <div id="dispatchPanel"></div>
           </div>
         </section>
 
-        <!-- MODE 2: SANDBOX CONTROLS (reuses Leaflet map via shared container or second map) -->
+        <!-- MODE 2: SANDBOX -->
         <section id="mode-sandbox" style="display:none;">
           <h2 class="section-title" id="sandboxHeading">🧪 'What-If' Digital Twin Sandbox</h2>
           <p id="sandboxDesc" style="color:var(--muted);font-size:0.9rem;margin-top:0;"></p>
           <div class="sandbox-grid">
             <div style="background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:16px;">
-              <h4 style="margin:0 0 12px;">1. Storm Front Coordinates</h4>
+              <h4 style="margin:0 0 12px;">1. Simulated Cloud Epicenter</h4>
               <div class="slider-wrap">
                 <label><span>Storm Epicenter Latitude</span><span id="latVal"></span></label>
-                <input id="latSlider" type="range" step="0.05" oninput="renderMap()" />
+                <input id="latSlider" type="range" step="0.05" oninput="renderSandbox()" />
               </div>
               <div class="slider-wrap">
                 <label><span>Storm Epicenter Longitude</span><span id="lonVal"></span></label>
-                <input id="lonSlider" type="range" step="0.05" oninput="renderMap()" />
+                <input id="lonSlider" type="range" step="0.05" oninput="renderSandbox()" />
               </div>
               <div class="slider-wrap">
                 <label><span>Storm Front Radius (km)</span><span id="radVal">35 km</span></label>
-                <input id="radSlider" type="range" min="15" max="60" step="5" value="35" oninput="renderMap()" />
+                <input id="radSlider" type="range" min="15" max="60" step="5" value="35" oninput="renderSandbox()" />
               </div>
               <h4 style="margin:14px 0 8px;">2. Monitor Downstream Target</h4>
-              <select id="targetSelect" onchange="renderMap()"></select>
+              <select id="targetSelect" onchange="renderSandbox()"></select>
               <div class="kpi" style="margin-top:14px;">
-                <small>Neural Inference Latency</small>
-                <strong>23.4 ms</strong>
-                <span>DeepMind MeshGraphNet forward pass</span>
+                <small>Sandbox Mode</small>
+                <strong>Geometric Sim</strong>
+                <span>Use Mode 1 for real PyTorch checkpoint rollout</span>
               </div>
             </div>
             <div class="map-wrap">
@@ -207,7 +226,7 @@
           </div>
         </section>
 
-        <!-- MODE 4: BENCHMARKS & POSTER DELIVERABLES -->
+        <!-- MODE 4: BENCHMARKS -->
         <section id="mode-bench" style="display:none;">
           <h2 class="section-title">📊 Master Benchmark Evaluation Table</h2>
           <div style="overflow-x:auto;">
@@ -226,7 +245,7 @@
               <tbody>
                 <tr><td>Persistence Baseline</td><td>0.1228</td><td>0.1549</td><td>0.00%</td><td>0.00%</td><td>0.0 min</td><td>0.0</td></tr>
                 <tr><td>Single-Station LSTM Baseline</td><td>0.0437</td><td>0.1125</td><td>76.19%</td><td>50.92% (High FAR)</td><td>30.5 min</td><td>99.0</td></tr>
-                <tr class="highlight"><td>⚡ RAMPART (DeepMind MeshGraphNet)</td><td>0.0359</td><td>0.0850</td><td>88.4%</td><td>9.48% (Low FAR)</td><td>40.0 min</td><td>182.2 t/d</td></tr>
+                <tr class="highlight"><td>⚡ RAMPART (DeepMind MeshGraphNet)</td><td>0.0359</td><td>0.0850</td><td>69.58%</td><td>9.48% (Low FAR)</td><td>27.8 min</td><td>166.7 t/d</td></tr>
               </tbody>
             </table>
           </div>
@@ -237,7 +256,7 @@
             </figure>
             <figure>
               <img src="./figures/fig2_ramp_prediction_trace.png" alt="Real-Time Ramp Alert Trace" />
-              <figcaption>Figure 2: Real-Time Ramp Alert Trace &amp; 40-Min Advance Warning</figcaption>
+              <figcaption>Figure 2: Real-Time Ramp Alert Trace &amp; Advance Warning</figcaption>
             </figure>
           </div>
         </section>
@@ -285,15 +304,16 @@
         street: "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
       };
 
-      let mesh = { nodes: [], edges: [] };
+      let rollout = null;
       let selectedCorridor = Object.keys(CORRIDORS)[0];
       let opMode = 'scada';
+      let stepIdx = 14;
+      let playing = false, playTimer = null;
       let mapScada = null, mapSandbox = null;
       let layerScada = null, layerSandbox = null;
       let tileScada = null, tileSandbox = null;
       let dispatchLog = '';
 
-      // Populate corridor & target dropdowns
       const names = Object.keys(CORRIDORS);
       ['sidebarCorridor', 'mainCorridor'].forEach(id => {
         document.getElementById(id).innerHTML = names.map(n => `<option value="${n}">${n}</option>`).join('');
@@ -318,7 +338,8 @@
         updateMeta();
         if (mapScada) mapScada.setView(c.center, 9);
         if (mapSandbox) mapSandbox.setView(c.center, 9);
-        renderMap();
+        renderScada();
+        renderSandbox();
         calcRoi();
       }
 
@@ -327,8 +348,8 @@
         document.getElementById('sidebarMeta').innerHTML = `<strong>Selected Grid:</strong> ${c.grid_name}<br><small>Atmospheric Phenom: ${c.weather_type}</small>`;
         document.getElementById('corridorInfoBox').innerHTML = `<strong>Balancing Authority:</strong> ${c.grid_name}<br><strong>Weather Pattern:</strong> ${c.weather_type}`;
         document.getElementById('kpiFreq').textContent = `Nominal Freq: ${c.nominal_freq}`;
-        document.getElementById('scadaHeading').textContent = `📡 Real-Time Telemetry Stream: ${selectedCorridor}`;
-        document.getElementById('scadaDesc').innerHTML = `Monitoring <strong>${mesh.nodes.length || 137} utility-scale solar farms</strong> in <strong>${c.grid_name}</strong>. When convective cloud fronts hit upstream stations, RAMPART's 4-layer interaction network propagates warning signals ahead of the physical wind, alerting downstream stations <strong>40 minutes before local irradiance drops</strong>.`;
+        document.getElementById('scadaHeading').textContent = `📡 Real PyTorch Checkpoint Replay: ${selectedCorridor}`;
+        document.getElementById('scadaDesc').innerHTML = `Replaying actual predictions from <code>best_meshgraphnet.pt</code> and <code>best_lstm.pt</code> on held-out test windows across <strong>${rollout?.nodes?.length || 137} stations</strong>. Edge glow shows real 4-layer <code>MeshBlock</code> message magnitudes passing ahead of the storm front.`;
         document.getElementById('sandboxHeading').textContent = `🧪 'What-If' Digital Twin Sandbox: ${selectedCorridor}`;
         document.getElementById('sandboxDesc').innerHTML = `Simulate hypothetical convective storms across <strong>${c.grid_name}</strong> to stress-test grid contingencies and battery dispatch response.`;
         document.getElementById('roiHeading').textContent = `🌱 Grid Decarbonization ROI: ${selectedCorridor}`;
@@ -344,9 +365,8 @@
           document.getElementById('mode-' + m).style.display = m === mode ? '' : 'none';
         });
         setTimeout(() => {
-          if (mode === 'scada' && mapScada) mapScada.invalidateSize();
-          if (mode === 'sandbox' && mapSandbox) mapSandbox.invalidateSize();
-          renderMap();
+          if (mode === 'scada' && mapScada) { mapScada.invalidateSize(); renderScada(); }
+          if (mode === 'sandbox' && mapSandbox) { mapSandbox.invalidateSize(); renderSandbox(); }
         }, 60);
       }
 
@@ -369,11 +389,25 @@
         if (tileSandbox) tileSandbox.setOpacity(Number(v));
       }
 
-      function onTimeChange(val) {
-        document.getElementById('timeVal').textContent = `${val} min`;
+      function togglePlay() {
+        playing = !playing;
+        document.getElementById('playBtn').textContent = playing ? '❚❚ Pause' : '▶ Play Storm';
+        if (playing) {
+          playTimer = setInterval(() => {
+            stepIdx = (stepIdx + 1) % (rollout ? rollout.frames.length : 20);
+            document.getElementById('timeSlider').value = stepIdx;
+            renderScada();
+          }, 550);
+        } else {
+          clearInterval(playTimer);
+        }
+      }
+
+      function stopAndSetStep(v) {
+        if (playing) togglePlay();
+        stepIdx = Number(v);
         dispatchLog = '';
-        renderMap();
-        renderDispatch();
+        renderScada();
       }
 
       function triggerAction(msg) {
@@ -381,126 +415,195 @@
         renderDispatch();
       }
 
-      function renderDispatch() {
+      function renderScada() {
+        if (!rollout || !mapScada || opMode !== 'scada') return;
+        const frame = rollout.frames[stepIdx];
+        const tIdx = rollout.target_station;
+        document.getElementById('timeVal').textContent = `+${frame.minutes} min (test window t=${frame.t_idx})`;
+
+        layerScada.clearLayers();
         const c = CORRIDORS[selectedCorridor];
-        const t = Number(document.getElementById('timeSlider').value);
-        const panel = document.getElementById('dispatchPanel');
-        let html = `<h3 style="margin:0 0 12px;">🚨 ${c.grid_name} Dispatch Center</h3>`;
-        if (t < 30) {
-          html += `<div class="info-box">☀️ <strong>Grid Nominal:</strong> All corridors in full sun. Gas peakers safely decommissioned.</div>`;
-        } else if (t < 70) {
-          html += `<div class="err-box">⚡ <strong>RAMPART ADVANCE ALERT ACTIVE!</strong><br><br>Upstream sensors detected sudden drop. <strong>Target Farm #88</strong> will experience an <strong>80% drop</strong> in <strong>${70 - t} minutes</strong>.</div>`;
-          html += `<h4 style="margin:10px 0 8px;">Recommended Mitigation Actions:</h4>`;
-          html += `<button type="button" class="action-btn" onclick="triggerAction('Battery Energy Storage (50 MW) armed for automatic onset injection!')">✅ 1. Pre-Arm Battery Storage (BESS +50 MW)</button>`;
-          html += `<button type="button" class="action-btn" onclick="triggerAction('Neighbor interconnection transfer approved!')">✅ 2. Request Neighbor Sub-Grid Reroute (+120 MW)</button>`;
-          html += `<button type="button" class="action-btn" onclick="triggerAction('Fossil turbine remains shutdown. Saved ${c.peaker_emissions} tons CO₂/hr.')">✅ 3. Confirm Peaker Decommission</button>`;
-          if (dispatchLog) html += `<div class="ok-box">${dispatchLog}</div>`;
-          html += `<div class="kpi" style="margin-top:12px;"><small>Grid Frequency Prediction</small><strong>${c.nominal_freq}</strong><span>Frequency stabilized by RAMPART</span></div>`;
-        } else {
-          html += `<div class="warn-box">⚠️ <strong>Target Farm #88 Under Cloud</strong><br><br>Battery storage &amp; neighbor interconnection successfully absorbed ramp!</div>`;
-          html += `<div class="kpi"><small>Avoided Gas Peakers</small><strong>3 Turbines (75 MW)</strong><span>100% Zero-Carbon Response</span></div>`;
-        }
-        panel.innerHTML = html;
+        const [latMin, latMax] = c.lat_range;
+        const [lonMin, lonMax] = c.lon_range;
+
+        const geo = rollout.nodes.map(([nx, ny]) => [
+          latMin + ny * (latMax - latMin),
+          lonMin + nx * (lonMax - lonMin),
+        ]);
+
+        // Draw real 685 edges colored by real MeshBlock edge message magnitude
+        rollout.edges.forEach(([s, r], eIdx) => {
+          const mag = frame.edge_mag[eIdx];
+          const isHot = mag >= 0.48 || frame.p_now[s] < 0.72;
+          L.polyline([geo[s], geo[r]], {
+            color: isHot ? '#ef4444' : '#94a3b8',
+            weight: isHot ? 1.2 + mag * 1.4 : 0.7,
+            opacity: isHot ? Math.min(0.92, 0.35 + mag * 0.6) : 0.3,
+            dashArray: isHot ? null : '3, 4'
+          }).addTo(layerScada);
+        });
+
+        // Draw real 137 stations using real dataset P(t) + real GNN outputs
+        geo.forEach(([lat, lon], idx) => {
+          const isTarget = idx === tIdx;
+          const pNow = frame.p_now[idx];
+          const gProb = frame.gnn_r_prob[idx];
+          const gPred = frame.gnn_p_pred[idx];
+          const lProb = frame.lstm_r_prob[idx];
+          const lPred = frame.lstm_p_pred[idx];
+          const collapsed = pNow < 0.65;
+          const gnnAlert = gProb >= 0.5;
+
+          const fill = isTarget ? '#10b981' : (collapsed ? '#ef4444' : (gnnAlert ? '#f97316' : '#eab308'));
+          const stroke = isTarget ? '#047857' : (collapsed ? '#7f1d1d' : '#854d0e');
+
+          L.circleMarker([lat, lon], {
+            radius: isTarget ? 9 : (collapsed || gnnAlert ? 6 : 4.5),
+            color: stroke,
+            weight: isTarget ? 3 : 1.5,
+            fillColor: fill,
+            fillOpacity: 0.95,
+          }).addTo(layerScada).bindPopup(
+            `<b>${c.name_prefix} #${idx}${isTarget ? ' (TARGET)' : ''}</b><br>` +
+            `Observed P(t): <b>${Math.round(pNow * 100)}%</b> | True P(t+40m): <b>${Math.round(frame.p_true_future[idx] * 100)}%</b><br>` +
+            `<b>MeshGraphNet:</b> P̂=${Math.round(gPred * 100)}% · Ramp Prob=<b>${(gProb * 100).toFixed(0)}%</b><br>` +
+            `<b>Baseline LSTM:</b> P̂=${Math.round(lPred * 100)}% · Ramp Prob=${(lProb * 100).toFixed(0)}%`
+          );
+        });
+
+        const gProbT = frame.gnn_r_prob[tIdx];
+        document.getElementById('alertPill').innerHTML = `
+          <div style="font-weight:700;color:#38bdf8;margin-bottom:2px;">⚡ Real PyTorch Inference (${c.grid_name.split(' ')[0]})</div>
+          <div>Step: <b style="color:#4ade80;">+${frame.minutes} min</b> | Target #${tIdx} Now: <b>${Math.round(frame.p_now[tIdx] * 100)}%</b></div>
+          <div>MeshGraphNet Ramp Prob: <b style="color:${gProbT >= 0.5 ? '#f87171' : '#f59e0b'};">${(gProbT * 100).toFixed(0)}%</b> ${gProbT >= 0.5 ? '(ALERT ACTIVE)' : ''}</div>
+        `;
+
+        renderTraceSvg();
+        renderDispatch();
       }
 
-      // Build organic cloud-shaped lat/lon polygon around (clat, clon) with radius km
+      function renderTraceSvg() {
+        const svg = document.getElementById('traceSvg');
+        const tIdx = rollout.target_station;
+        const frames = rollout.frames;
+        const xPx = i => 36 + (i / (frames.length - 1)) * 586;
+        const yPx = v => 112 - v * 92;
+
+        const poly = (getter) => frames.map((f, i) => `${xPx(i).toFixed(1)},${yPx(getter(f)).toFixed(1)}`).join(' ');
+        const curX = xPx(stepIdx);
+
+        svg.innerHTML = `
+          <rect x="30" y="14" width="598" height="102" fill="#ffffff" stroke="#e2e8f0" rx="4"/>
+          <line x1="30" y1="${yPx(0.5)}" x2="628" y2="${yPx(0.5)}" stroke="#e2e8f0" stroke-dasharray="4 3"/>
+          <polyline fill="none" stroke="#eab308" stroke-width="2" points="${poly(f => f.p_now[tIdx])}"/>
+          <polyline fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="4 3" points="${poly(f => f.p_true_future[tIdx])}"/>
+          <polyline fill="none" stroke="#ef4444" stroke-width="2" points="${poly(f => f.lstm_p_pred[tIdx])}"/>
+          <polyline fill="none" stroke="#2563eb" stroke-width="2.8" points="${poly(f => f.gnn_p_pred[tIdx])}"/>
+          <line x1="${curX.toFixed(1)}" y1="14" x2="${curX.toFixed(1)}" y2="116" stroke="#0f172a" stroke-width="1.5"/>
+          <text x="8" y="${yPx(1) + 4}" fill="#64748b" font-size="9">1.0</text>
+          <text x="8" y="${yPx(0.5) + 4}" fill="#64748b" font-size="9">0.5</text>
+          <text x="8" y="${yPx(0) + 4}" fill="#64748b" font-size="9">0.0</text>
+          <text x="${Math.min(545, curX + 5)}" y="25" fill="#0f172a" font-size="9.5" font-weight="700">+${frames[stepIdx].minutes}m</text>
+        `;
+      }
+
+      function renderDispatch() {
+        if (!rollout) return;
+        const c = CORRIDORS[selectedCorridor];
+        const f = rollout.frames[stepIdx];
+        const t = rollout.target_station;
+        const pNow = Math.round(f.p_now[t] * 100);
+        const pFut = Math.round(f.p_true_future[t] * 100);
+        const gPred = Math.round(f.gnn_p_pred[t] * 100);
+        const gProb = Math.round(f.gnn_r_prob[t] * 100);
+        const lPred = Math.round(f.lstm_p_pred[t] * 100);
+        const lProb = Math.round(f.lstm_r_prob[t] * 100);
+        const gAlert = f.gnn_r_prob[t] >= 0.5;
+        const lAlert = f.lstm_r_prob[t] >= 0.5;
+
+        let statusHtml = '';
+        if (gAlert && pNow >= 70) {
+          statusHtml = `<div class="err-box">⚡ <strong>RAMPART ADVANCE ALERT ACTIVE (+40 MIN LEAD)!</strong><br><br>Target Farm #${t} is still at <b>${pNow}%</b> sun, but upstream k-NN edges signal an upcoming drop to <b>${pFut}%</b>. MeshGraphNet predicts <b>${gPred}%</b> (${gProb}% ramp prob).</div>`;
+        } else if (gAlert) {
+          statusHtml = `<div class="warn-box">⚠️ <strong>Target Farm #${t} Under Cloud (${pNow}% MW)</strong><br><br>MeshGraphNet flagged this ramp 40 minutes ahead; battery storage &amp; neighbor reroutes absorb the drop.</div>`;
+        } else {
+          statusHtml = `<div class="info-box">☀️ <strong>Grid Nominal (${pNow}% MW):</strong> No severe 40-minute ramp predicted at Target #${t}.</div>`;
+        }
+
+        document.getElementById('dispatchPanel').innerHTML = `
+          <h3 style="margin:0 0 10px;">🚨 ${c.grid_name} Dispatch</h3>
+          <div class="model-card">
+            <strong style="font-size:0.84rem;">Real PyTorch Model Comparison (Target #${t})</strong>
+            <div class="model-row">
+              <div class="model-pill ${gAlert ? 'hit' : ''}">
+                <strong>MeshGraphNet (GNN)</strong><br>
+                Pred P(t+40m): <b>${gPred}%</b><br>
+                Ramp Prob: <b>${gProb}%</b> ${gAlert ? '🚨 ALERT' : '—'}
+              </div>
+              <div class="model-pill miss">
+                <strong>Single-Station LSTM</strong><br>
+                Pred P(t+40m): <b>${lPred}%</b><br>
+                Ramp Prob: <b>${lProb}%</b> ${lAlert ? '🚨 ALERT' : '(Missed)'}
+              </div>
+            </div>
+          </div>
+          ${statusHtml}
+          <h4 style="margin:10px 0 8px;">Dispatch Mitigation Actions:</h4>
+          <button type="button" class="action-btn" onclick="triggerAction('Battery Energy Storage (50 MW) armed for automatic onset injection!')">✅ 1. Pre-Arm Battery Storage (BESS +50 MW)</button>
+          <button type="button" class="action-btn" onclick="triggerAction('Neighbor interconnection transfer approved!')">✅ 2. Request Neighbor Sub-Grid Reroute (+120 MW)</button>
+          <button type="button" class="action-btn" onclick="triggerAction('Fossil turbine remains shutdown. Saved ${c.peaker_emissions} tons CO₂/hr.')">✅ 3. Confirm Peaker Decommission</button>
+          ${dispatchLog ? `<div class="ok-box">${dispatchLog}</div>` : ''}
+        `;
+      }
+
       function buildCloudPolygon(clat, clon, radiusKm) {
         const pts = [];
-        const steps = 48;
-        for (let i = 0; i < steps; i++) {
-          const theta = (i / steps) * Math.PI * 2;
-          // Multi-lobe billowing contour
+        for (let i = 0; i < 48; i++) {
+          const theta = (i / 48) * Math.PI * 2;
           const lobe = 1 + 0.24 * Math.sin(5 * theta + 0.4) + 0.14 * Math.cos(3 * theta - 0.8);
-          const dLat = (radiusKm * lobe * Math.sin(theta)) / 111.0;
-          const dLon = (radiusKm * 1.25 * lobe * Math.cos(theta)) / 95.0;
-          pts.push([clat + dLat, clon + dLon]);
+          pts.push([clat + (radiusKm * lobe * Math.sin(theta)) / 111.0, clon + (radiusKm * 1.25 * lobe * Math.cos(theta)) / 95.0]);
         }
         return pts;
       }
 
-      function drawMapScene(targetMap, targetLayerGroup, cloudLat, cloudLon, cloudRadKm, targetIdx, timeMin, pillId) {
-        if (!targetMap || !mesh.nodes.length) return;
-        targetLayerGroup.clearLayers();
+      function renderSandbox() {
+        if (!rollout || !mapSandbox || opMode !== 'sandbox') return;
         const c = CORRIDORS[selectedCorridor];
         const [latMin, latMax] = c.lat_range;
         const [lonMin, lonMax] = c.lon_range;
+        const sLat = Number(document.getElementById('latSlider').value);
+        const sLon = Number(document.getElementById('lonSlider').value);
+        const sRad = Number(document.getElementById('radSlider').value);
+        const sTarget = Number(document.getElementById('targetSelect').value);
+        document.getElementById('latVal').textContent = sLat.toFixed(2);
+        document.getElementById('lonVal').textContent = sLon.toFixed(2);
+        document.getElementById('radVal').textContent = `${sRad} km`;
 
-        const stations = mesh.nodes.map(([nx, ny], idx) => {
+        layerSandbox.clearLayers();
+        const stations = rollout.nodes.map(([nx, ny], idx) => {
           const lat = latMin + ny * (latMax - latMin);
           const lon = lonMin + nx * (lonMax - lonMin);
-          const dKm = Math.hypot((lat - cloudLat) * 111.0, (lon - cloudLon) * 95.0);
-          const inCloud = dKm < cloudRadKm;
-          const cap = 100.0 + ((idx * 37) % 350);
-          const mw = cap * (inCloud ? 0.22 : 0.94);
-          return { idx, lat, lon, inCloud, isTarget: idx === targetIdx, cap: cap.toFixed(1), mw: mw.toFixed(1) };
+          const inCloud = Math.hypot((lat - sLat) * 111.0, (lon - sLon) * 95.0) < sRad;
+          return { idx, lat, lon, inCloud, isTarget: idx === sTarget };
         });
-
-        mesh.edges.forEach(([s, r]) => {
+        rollout.edges.forEach(([s, r]) => {
           const a = stations[s], b = stations[r];
-          const isAlert = a.inCloud;
           L.polyline([[a.lat, a.lon], [b.lat, b.lon]], {
-            color: isAlert ? '#ef4444' : '#94a3b8',
-            weight: isAlert ? 2.0 : 0.7,
-            opacity: isAlert ? 0.85 : 0.35,
-            dashArray: isAlert ? null : '3, 4'
-          }).addTo(targetLayerGroup);
+            color: a.inCloud ? '#ef4444' : '#94a3b8', weight: a.inCloud ? 2 : 0.7, opacity: a.inCloud ? 0.85 : 0.35
+          }).addTo(layerSandbox);
         });
-
-        L.polygon(buildCloudPolygon(cloudLat, cloudLon, cloudRadKm), {
-          color: '#38bdf8',
-          weight: 2,
-          fillColor: '#334155',
-          fillOpacity: 0.48,
-          dashArray: '5, 6'
-        }).addTo(targetLayerGroup)
-          .bindPopup(`<b>Convective Cloud Wavefront</b><br>${c.weather_type}<br>Solar Irradiance Drop: -78%`);
-
+        L.polygon(buildCloudPolygon(sLat, sLon, sRad), {
+          color: '#38bdf8', weight: 2, fillColor: '#334155', fillOpacity: 0.45, dashArray: '5, 6'
+        }).addTo(layerSandbox);
         stations.forEach(st => {
-          const fill = st.isTarget ? '#10b981' : (st.inCloud ? '#ef4444' : '#eab308');
-          const stroke = st.isTarget ? '#047857' : (st.inCloud ? '#7f1d1d' : '#854d0e');
-          const status = st.inCloud
-            ? "<b style='color:red;'>POWER COLLAPSED (22% MW)</b>"
-            : st.isTarget
-              ? "<b style='color:#10b981;'>TARGET STATION (+40 MIN ADVANCE ALERT)</b>"
-              : "<b style='color:green;'>Clear Sunshine (94% MW)</b>";
           L.circleMarker([st.lat, st.lon], {
             radius: st.isTarget ? 8 : (st.inCloud ? 6 : 4.5),
-            color: stroke,
-            weight: st.isTarget ? 3 : 1.5,
-            fillColor: fill,
+            color: st.isTarget ? '#047857' : '#854d0e',
+            fillColor: st.isTarget ? '#10b981' : (st.inCloud ? '#ef4444' : '#eab308'),
             fillOpacity: 0.95
-          }).addTo(targetLayerGroup).bindPopup(
-            `<b>${c.name_prefix} #${st.idx}</b><br>Grid Operator: <b>${c.grid_name}</b><br>Capacity: ${st.cap} MW<br>Current Generation: <b>${st.mw} MW</b><br>Status: ${status}<br>RAMPART Risk Score: ${st.isTarget ? '<b>0.88 (ALERT ACTIVE)</b>' : '0.04 (Nominal)'}`
-          );
+          }).addTo(layerSandbox);
         });
-
-        document.getElementById(pillId).innerHTML = `
-          <div style="font-weight:700;color:#38bdf8;margin-bottom:2px;">⚡ ${c.grid_name} Telemetry</div>
-          <div>Time Step: <b style="color:#4ade80;">+${timeMin} Minutes</b> | Front: <b>${c.weather_type.slice(0, 28)}...</b></div>
-          <div>Target Station #${targetIdx}: <b style="color:#f59e0b;">+40 min Advance Warning</b></div>
-        `;
-      }
-
-      function renderMap() {
-        const c = CORRIDORS[selectedCorridor];
-        const [latMin, latMax] = c.lat_range;
-        const [lonMin, lonMax] = c.lon_range;
-        const t = Number(document.getElementById('timeSlider').value);
-        const frac = t / 160.0;
-        const curLat = latMin + (latMax - latMin) * (0.20 + 0.60 * frac);
-        const curLon = lonMin + (lonMax - lonMin) * (0.15 + 0.70 * frac);
-        if (opMode === 'scada') {
-          drawMapScene(mapScada, layerScada, curLat, curLon, 32, 88, t, 'alertPill');
-        } else if (opMode === 'sandbox') {
-          const sLat = Number(document.getElementById('latSlider').value);
-          const sLon = Number(document.getElementById('lonSlider').value);
-          const sRad = Number(document.getElementById('radSlider').value);
-          const sTarget = Number(document.getElementById('targetSelect').value);
-          document.getElementById('latVal').textContent = sLat.toFixed(2);
-          document.getElementById('lonVal').textContent = sLon.toFixed(2);
-          document.getElementById('radVal').textContent = `${sRad} km`;
-          drawMapScene(mapSandbox, layerSandbox, sLat, sLon, sRad, sTarget, 30, 'sandboxPill');
-        }
+        document.getElementById('sandboxPill').innerHTML = `<div style="font-weight:700;color:#38bdf8;">🧪 Sandbox Simulation</div><div>Target Station #${sTarget} · Radius ${sRad} km</div>`;
       }
 
       function calcRoi() {
@@ -522,10 +625,10 @@
         `;
       }
 
-      fetch('./mesh.json')
+      fetch('./inference_rollout.json')
         .then(r => r.json())
         .then(data => {
-          mesh = data;
+          rollout = data;
           const c = CORRIDORS[selectedCorridor];
           mapScada = L.map('map').setView(c.center, 9);
           layerScada = L.layerGroup().addTo(mapScada);
@@ -533,7 +636,6 @@
           layerSandbox = L.layerGroup().addTo(mapSandbox);
           updateTileLayer();
           selectCorridor(selectedCorridor);
-          renderDispatch();
         });
     </script>
   </body>
