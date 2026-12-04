@@ -294,7 +294,7 @@ export const projects = [
     ],
     tags: ["PyTorch", "NVIDIA Jetson", "Nemotron", "CNN-LSTM", "NeMo ASR", "SHAP", "Docker"],
     website: "https://co-wingman-ai.github.io/Co-Wingman-Edge-AI/website/",
-    websiteLabel: "GitHub Page",
+    websiteLabel: "Webpage",
     github: "https://github.com/Mrun9/Co-Wingman-AIS-Project",
     edgeGithub: "https://github.com/Co-Wingman-AI/Co-Wingman-Edge-AI",
     demo: "https://youtu.be/-m-4j05gbFc",
