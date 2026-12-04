@@ -176,11 +176,20 @@
               </div>
 
               <div class="model-card" style="margin-top:14px;margin-bottom:0;">
-                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
-                  <strong style="font-size:0.88rem;" id="traceHeading">Target Station #93 · Predicted MW vs. True Future Output (+40 min horizon)</strong>
-                  <span style="font-size:0.76rem;color:var(--muted);">Yellow = Observed P(t) · Slate = True P(t+40m) · Blue = MeshGraphNet · Red = LSTM</span>
+                <div style="margin-bottom:8px;">
+                  <strong style="font-size:0.92rem;display:block;" id="traceHeading">Target Station #93 · How Well Does Each Model Predict 40 Minutes Into the Future?</strong>
+                  <div style="font-size:0.8rem;color:var(--muted);margin-top:2px;">
+                    At each step <b>t</b> (while #93 may still look sunny), both models predict what #93's solar power will be at <b>t + 40 min</b>. Notice how <b style="color:#2563eb;">MeshGraphNet (blue)</b> hugs the real future drop (<b style="color:#334155;">dashed line</b>), while <b style="color:#dc2626;">LSTM (red)</b> misses it and stays too high. Click anywhere on the chart to scrub time.
+                  </div>
                 </div>
-                <svg id="traceSvg" viewBox="0 0 640 135" style="width:100%;height:auto;display:block;"></svg>
+                <div style="display:flex;flex-wrap:wrap;gap:8px 14px;font-size:0.76rem;margin-bottom:8px;">
+                  <span style="display:inline-flex;align-items:center;gap:5px;"><span style="width:14px;height:3px;background:#eab308;display:inline-block;"></span><b>Observed Now</b> P(t)</span>
+                  <span style="display:inline-flex;align-items:center;gap:5px;"><span style="width:14px;border-top:2.5px dashed #334155;display:inline-block;"></span><b>Actual Future</b> P(t+40m)</span>
+                  <span style="display:inline-flex;align-items:center;gap:5px;"><span style="width:14px;height:3.5px;background:#2563eb;display:inline-block;"></span><b>MeshGraphNet</b> Prediction</span>
+                  <span style="display:inline-flex;align-items:center;gap:5px;"><span style="width:14px;height:3px;background:#ef4444;display:inline-block;"></span><b>Single-Station LSTM</b> Prediction</span>
+                </div>
+                <svg id="traceSvg" viewBox="0 0 680 195" style="width:100%;height:auto;display:block;cursor:pointer;"></svg>
+                <div id="traceReadout" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px;"></div>
               </div>
             </div>
 
@@ -627,24 +636,84 @@
         const svg = document.getElementById('traceSvg');
         const tIdx = rollout.target_station;
         const frames = rollout.frames;
-        const xPx = i => 36 + (i / (frames.length - 1)) * 586;
-        const yPx = v => 112 - v * 92;
+        const n = frames.length;
+        const L = 48, R = 660, T = 20, B = 152;
+        const xPx = i => L + (i / (n - 1)) * (R - L);
+        const yPx = v => B - v * (B - T);
 
         const poly = (getter) => frames.map((f, i) => `${xPx(i).toFixed(1)},${yPx(getter(f)).toFixed(1)}`).join(' ');
         const curX = xPx(stepIdx);
+        const curF = frames[stepIdx];
+
+        const pNow = curF.p_now[tIdx];
+        const pFut = curF.p_true_future[tIdx];
+        const pGnn = curF.gnn_p_pred[tIdx];
+        const pLstm = curF.lstm_p_pred[tIdx];
+
+        // Shaded zone where GNN alerts early while LSTM misses (steps 14..17)
+        const zLeft = xPx(14), zRight = xPx(17);
+        const xTicks = [0, 4, 8, 12, 14, 16, 19];
 
         svg.innerHTML = `
-          <rect x="30" y="14" width="598" height="102" fill="#ffffff" stroke="#e2e8f0" rx="4"/>
-          <line x1="30" y1="${yPx(0.5)}" x2="628" y2="${yPx(0.5)}" stroke="#e2e8f0" stroke-dasharray="4 3"/>
-          <polyline fill="none" stroke="#eab308" stroke-width="2" points="${poly(f => f.p_now[tIdx])}"/>
-          <polyline fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="4 3" points="${poly(f => f.p_true_future[tIdx])}"/>
-          <polyline fill="none" stroke="#ef4444" stroke-width="2" points="${poly(f => f.lstm_p_pred[tIdx])}"/>
-          <polyline fill="none" stroke="#2563eb" stroke-width="2.8" points="${poly(f => f.gnn_p_pred[tIdx])}"/>
-          <line x1="${curX.toFixed(1)}" y1="14" x2="${curX.toFixed(1)}" y2="116" stroke="#0f172a" stroke-width="1.5"/>
-          <text x="8" y="${yPx(1) + 4}" fill="#64748b" font-size="9">1.0</text>
-          <text x="8" y="${yPx(0.5) + 4}" fill="#64748b" font-size="9">0.5</text>
-          <text x="8" y="${yPx(0) + 4}" fill="#64748b" font-size="9">0.0</text>
-          <text x="${Math.min(545, curX + 5)}" y="25" fill="#0f172a" font-size="9.5" font-weight="700">+${frames[stepIdx].minutes}m</text>
+          <rect x="${L}" y="${T}" width="${R - L}" height="${B - T}" fill="#ffffff" stroke="#cbd5e1" rx="4"/>
+          <rect x="${zLeft.toFixed(1)}" y="${T}" width="${(zRight - zLeft).toFixed(1)}" height="${B - T}" fill="rgba(37, 99, 235, 0.08)"/>
+          <text x="${((zLeft + zRight) / 2).toFixed(1)}" y="${T + 12}" text-anchor="middle" fill="#1d4ed8" font-size="9.5" font-weight="700">GNN Early Alert Window</text>
+
+          <line x1="${L}" y1="${yPx(0.75)}" x2="${R}" y2="${yPx(0.75)}" stroke="#f1f5f9" stroke-width="1"/>
+          <line x1="${L}" y1="${yPx(0.5)}" x2="${R}" y2="${yPx(0.5)}" stroke="#e2e8f0" stroke-dasharray="4 3"/>
+          <line x1="${L}" y1="${yPx(0.25)}" x2="${R}" y2="${yPx(0.25)}" stroke="#f1f5f9" stroke-width="1"/>
+
+          ${xTicks.map(i => `
+            <line x1="${xPx(i).toFixed(1)}" y1="${T}" x2="${xPx(i).toFixed(1)}" y2="${B}" stroke="#f1f5f9" stroke-width="1"/>
+            <text x="${xPx(i).toFixed(1)}" y="${B + 15}" text-anchor="middle" fill="#475569" font-size="10">+${frames[i].minutes}m</text>
+          `).join('')}
+          <text x="${((L + R) / 2).toFixed(1)}" y="186" text-anchor="middle" fill="#64748b" font-size="10" font-weight="600">Storm Replay Timeline (10-minute intervals · click anywhere to jump)</text>
+
+          <text x="${L - 6}" y="${yPx(1) + 4}" text-anchor="end" fill="#475569" font-size="10">100%</text>
+          <text x="${L - 6}" y="${yPx(0.5) + 4}" text-anchor="end" fill="#475569" font-size="10">50%</text>
+          <text x="${L - 6}" y="${yPx(0) + 4}" text-anchor="end" fill="#475569" font-size="10">0%</text>
+
+          <polyline fill="none" stroke="#eab308" stroke-width="2.2" points="${poly(f => f.p_now[tIdx])}"/>
+          <polyline fill="none" stroke="#334155" stroke-width="2.3" stroke-dasharray="5 4" points="${poly(f => f.p_true_future[tIdx])}"/>
+          <polyline fill="none" stroke="#ef4444" stroke-width="2.3" points="${poly(f => f.lstm_p_pred[tIdx])}"/>
+          <polyline fill="none" stroke="#2563eb" stroke-width="3.2" points="${poly(f => f.gnn_p_pred[tIdx])}"/>
+
+          <line x1="${curX.toFixed(1)}" y1="${T}" x2="${curX.toFixed(1)}" y2="${B}" stroke="#0f172a" stroke-width="1.6"/>
+          <circle cx="${curX.toFixed(1)}" cy="${yPx(pNow).toFixed(1)}" r="4.5" fill="#eab308" stroke="#fff" stroke-width="1.5"/>
+          <circle cx="${curX.toFixed(1)}" cy="${yPx(pFut).toFixed(1)}" r="4.5" fill="#334155" stroke="#fff" stroke-width="1.5"/>
+          <circle cx="${curX.toFixed(1)}" cy="${yPx(pLstm).toFixed(1)}" r="4.5" fill="#ef4444" stroke="#fff" stroke-width="1.5"/>
+          <circle cx="${curX.toFixed(1)}" cy="${yPx(pGnn).toFixed(1)}" r="5.5" fill="#2563eb" stroke="#fff" stroke-width="1.8"/>
+
+          <rect x="${Math.min(R - 72, Math.max(L + 4, curX - 30)).toFixed(1)}" y="${B - 19}" width="60" height="16" rx="4" fill="#0f172a"/>
+          <text x="${Math.min(R - 42, Math.max(L + 34, curX)).toFixed(1)}" y="${B - 7}" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="700">Now +${curF.minutes}m</text>
+        `;
+
+        svg.onclick = (ev) => {
+          const rect = svg.getBoundingClientRect();
+          const svgX = ((ev.clientX - rect.left) / rect.width) * 680;
+          const idx = Math.max(0, Math.min(n - 1, Math.round(((svgX - L) / (R - L)) * (n - 1))));
+          stopAndSetStep(idx);
+        };
+
+        const gErr = Math.abs(pGnn - pFut) * 100;
+        const lErr = Math.abs(pLstm - pFut) * 100;
+        document.getElementById('traceReadout').innerHTML = `
+          <div style="background:#fefce8;border:1px solid #fde047;border-radius:6px;padding:7px 9px;font-size:0.78rem;">
+            <div style="color:#854d0e;font-weight:700;">Observed Now (+${curF.minutes}m)</div>
+            <div style="font-size:1rem;font-weight:800;color:#0f172a;">${Math.round(pNow * 100)}% Sun</div>
+          </div>
+          <div style="background:#f1f5f9;border:1px solid #cbd5e1;border-radius:6px;padding:7px 9px;font-size:0.78rem;">
+            <div style="color:#334155;font-weight:700;">True Output +40m Later</div>
+            <div style="font-size:1rem;font-weight:800;color:#0f172a;">${Math.round(pFut * 100)}% Sun</div>
+          </div>
+          <div style="background:#eff6ff;border:1px solid #93c5fd;border-radius:6px;padding:7px 9px;font-size:0.78rem;">
+            <div style="color:#1d4ed8;font-weight:700;">MeshGraphNet Forecast</div>
+            <div style="font-size:1rem;font-weight:800;color:#1e3a8a;">${Math.round(pGnn * 100)}% <span style="font-size:0.74rem;font-weight:600;">(err ${gErr.toFixed(0)} pts)</span></div>
+          </div>
+          <div style="background:#fef2f2;border:1px solid #fca5a5;border-radius:6px;padding:7px 9px;font-size:0.78rem;">
+            <div style="color:#b91c1c;font-weight:700;">LSTM Forecast</div>
+            <div style="font-size:1rem;font-weight:800;color:#7f1d1d;">${Math.round(pLstm * 100)}% <span style="font-size:0.74rem;font-weight:600;">(err ${lErr.toFixed(0)} pts)</span></div>
+          </div>
         `;
       }
 
