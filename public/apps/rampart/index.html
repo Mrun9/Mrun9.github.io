@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>RAMPART | Global Renewable Grid Operations Center</title>
+    <title>RAMPART | West Texas ERCOT Grid Operations Center</title>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <style>
       :root {
@@ -102,10 +102,7 @@
           <strong>Scientific Lineage:</strong> Google DeepMind <em>MeshGraphNet</em> / <em>GraphCast</em>
         </div>
 
-        <div>
-          <label for="sidebarCorridor">Geographic Energy Corridor:</label>
-          <select id="sidebarCorridor" onchange="selectCorridor(this.value)"></select>
-        </div>
+        <div id="sidebarMeta" style="font-size:0.82rem;color:var(--muted);"></div>
 
         <div>
           <label>Operational Mode:</label>
@@ -118,7 +115,6 @@
         </div>
 
         <hr class="divider" />
-        <div id="sidebarMeta" style="font-size:0.82rem;color:var(--muted);"></div>
 
         <div>
           <label for="tileSelect">Base Map Tile Layer:</label>
@@ -136,16 +132,8 @@
       </aside>
 
       <main class="main">
-        <div class="main-header">⚡ Project RAMPART: Global Grid Operations &amp; Ramp Mitigation Center</div>
-
-        <div class="section-title">🌍 Select Geographic Energy Corridor</div>
-        <div class="corridor-row">
-          <div>
-            <label for="mainCorridor" style="display:block;font-size:0.82rem;font-weight:600;margin-bottom:5px;">Choose Renewable Basin / Regional Grid:</label>
-            <select id="mainCorridor" onchange="selectCorridor(this.value)"></select>
-          </div>
-          <div class="info-box" id="corridorInfoBox"></div>
-        </div>
+        <div class="main-header">⚡ Project RAMPART: West Texas ERCOT Ramp Mitigation Center</div>
+        <div class="info-box" id="corridorInfoBox" style="margin-bottom:18px;"></div>
 
         <section class="kpis">
           <div class="kpi"><small>Advance Alert Lead Time</small><strong>27.8–40 Min</strong><span>↑ DeepMind MeshGraphNet Lookahead</span></div>
@@ -298,37 +286,11 @@
 
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script>
-      const CORRIDORS = {
-        "🇺🇸 West Texas ERCOT (Pecos/Permian Basin)": {
-          center: [31.65, -102.95], lat_range: [31.05, 32.25], lon_range: [-103.75, -102.15],
-          name_prefix: "Pecos Solar Farm", grid_name: "ERCOT (Electric Reliability Council of Texas)",
-          weather_type: "Severe Dryline Convective Squalls (55 km/h NE)", nominal_freq: "60.00 Hz", peaker_emissions: 12.5
-        },
-        "🇺🇸 California CAISO (Mojave Desert)": {
-          center: [34.90, -116.85], lat_range: [34.30, 35.50], lon_range: [-117.65, -116.05],
-          name_prefix: "Mojave Solar Cluster", grid_name: "CAISO (California Independent System Operator)",
-          weather_type: "Summer Desert Convective Storms & Marine Ingress", nominal_freq: "60.00 Hz", peaker_emissions: 11.8
-        },
-        "🇺🇸 Florida Solar Belt (Central FL / Duke & FPL)": {
-          center: [28.30, -81.60], lat_range: [27.70, 28.90], lon_range: [-82.40, -80.80],
-          name_prefix: "Citrus Solar Center", grid_name: "FRCC (Florida Reliability Coordinating Council)",
-          weather_type: "Daily Sea-Breeze Thunderstorm Wavefronts (45 km/h E)", nominal_freq: "60.00 Hz", peaker_emissions: 13.2
-        },
-        "🇪🇸 Spain Iberian Grid (Andalusia / Extremadura)": {
-          center: [38.50, -5.80], lat_range: [37.90, 39.10], lon_range: [-6.60, -5.00],
-          name_prefix: "Extremadura Solar Hub", grid_name: "REE (Red Eléctrica de España / MIBEL)",
-          weather_type: "Atlantic Frontal Squall Depressions (60 km/h E)", nominal_freq: "50.00 Hz", peaker_emissions: 10.5
-        },
-        "🇮🇳 India Thar Desert (Rajasthan / Bhadla Park)": {
-          center: [27.50, 71.90], lat_range: [26.90, 28.10], lon_range: [71.10, 72.70],
-          name_prefix: "Bhadla Megawatt Array", grid_name: "Northern Regional Grid (POSOCO / Grid-India)",
-          weather_type: "Thar Dust Storms ('Andhi') & Monsoon Fronts", nominal_freq: "50.00 Hz", peaker_emissions: 14.0
-        },
-        "🇦🇺 Australia NEM (Queensland Renewable Corridor)": {
-          center: [-26.50, 150.50], lat_range: [-27.10, -25.90], lon_range: [149.70, 151.30],
-          name_prefix: "Darling Downs Solar Array", grid_name: "AEMO (Australian Energy Market Operator)",
-          weather_type: "Queensland Tropical Trough Convection (50 km/h SE)", nominal_freq: "50.00 Hz", peaker_emissions: 13.5
-        }
+      const CORRIDOR_NAME = "🇺🇸 West Texas ERCOT (Pecos/Permian Basin)";
+      const CORRIDOR = {
+        center: [31.65, -102.95], lat_range: [31.05, 32.25], lon_range: [-103.75, -102.15],
+        name_prefix: "Pecos Solar Farm", grid_name: "ERCOT (Electric Reliability Council of Texas)",
+        weather_type: "Severe Dryline Convective Squalls (SW → NE, 55 km/h)", nominal_freq: "60.00 Hz", peaker_emissions: 12.5
       };
 
       const TILE_URLS = {
@@ -338,7 +300,6 @@
       };
 
       let rollout = null;
-      let selectedCorridor = Object.keys(CORRIDORS)[0];
       let opMode = 'scada';
       let stepIdx = 14;
       let playing = false, playTimer = null;
@@ -347,18 +308,11 @@
       let tileScada = null, tileSandbox = null;
       let dispatchLog = '';
 
-      const names = Object.keys(CORRIDORS);
-      ['sidebarCorridor', 'mainCorridor'].forEach(id => {
-        document.getElementById(id).innerHTML = names.map(n => `<option value="${n}">${n}</option>`).join('');
-      });
       document.getElementById('targetSelect').innerHTML = Array.from({ length: 15 }, (_, i) => i + 10)
         .map(n => `<option value="${n}">Station #${n}</option>`).join('');
 
-      function selectCorridor(name) {
-        selectedCorridor = name;
-        document.getElementById('sidebarCorridor').value = name;
-        document.getElementById('mainCorridor').value = name;
-        const c = CORRIDORS[name];
+      function initCorridor() {
+        const c = CORRIDOR;
         const [latMin, latMax] = c.lat_range;
         const [lonMin, lonMax] = c.lon_range;
         const latS = document.getElementById('latSlider');
@@ -377,15 +331,15 @@
       }
 
       function updateMeta() {
-        const c = CORRIDORS[selectedCorridor];
-        document.getElementById('sidebarMeta').innerHTML = `<strong>Selected Grid:</strong> ${c.grid_name}<br><small>Atmospheric Phenom: ${c.weather_type}</small>`;
-        document.getElementById('corridorInfoBox').innerHTML = `<strong>Balancing Authority:</strong> ${c.grid_name}<br><strong>Weather Pattern:</strong> ${c.weather_type}`;
+        const c = CORRIDOR;
+        document.getElementById('sidebarMeta').innerHTML = `<strong>Original Dataset Region:</strong> ${CORRIDOR_NAME}<br><small>137 stations · 685 k-NN edges · 150×150 km</small>`;
+        document.getElementById('corridorInfoBox').innerHTML = `<strong>Dataset Corridor:</strong> ${CORRIDOR_NAME} · <strong>Authority:</strong> ${c.grid_name}<br><strong>Original Graph &amp; Storm Physics:</strong> 137 stations (685 k-NN edges) across 150 km × 150 km · ${c.weather_type}`;
         document.getElementById('kpiFreq').textContent = `Nominal Freq: ${c.nominal_freq}`;
-        document.getElementById('scadaHeading').textContent = `📡 Real PyTorch Checkpoint Replay: ${selectedCorridor}`;
-        document.getElementById('scadaDesc').innerHTML = `Replaying actual predictions from <code>best_meshgraphnet.pt</code> and <code>best_lstm.pt</code> on held-out test windows across <strong>${rollout?.nodes?.length || 137} stations</strong>. Edge glow shows real 4-layer <code>MeshBlock</code> message magnitudes passing ahead of the storm front.`;
-        document.getElementById('sandboxHeading').textContent = `🧪 'What-If' Digital Twin Sandbox: ${selectedCorridor}`;
-        document.getElementById('sandboxDesc').innerHTML = `Simulate hypothetical convective storms across <strong>${c.grid_name}</strong> to stress-test grid contingencies and battery dispatch response.`;
-        document.getElementById('roiHeading').textContent = `🌱 Grid Decarbonization ROI: ${selectedCorridor}`;
+        document.getElementById('scadaHeading').textContent = `📡 Real PyTorch Checkpoint Replay: ${CORRIDOR_NAME}`;
+        document.getElementById('scadaDesc').innerHTML = `Replaying actual predictions from <code>best_meshgraphnet.pt</code> and <code>best_lstm.pt</code> on held-out test windows across the original <strong>${rollout?.nodes?.length || 137} West Texas ERCOT stations</strong>. Edge glow shows real 4-layer <code>MeshBlock</code> message magnitudes passing ahead of the storm front.`;
+        document.getElementById('sandboxHeading').textContent = `🧪 'What-If' Digital Twin Sandbox: ${CORRIDOR_NAME}`;
+        document.getElementById('sandboxDesc').innerHTML = `Test hypothetical cloud placements over the original <strong>137-station West Texas ERCOT mesh</strong> to inspect storm coverage and contingency actions.`;
+        document.getElementById('roiHeading').textContent = `🌱 Grid Decarbonization ROI: ${CORRIDOR_NAME}`;
         document.getElementById('roiCaption').textContent = `Decarbonization Impact in ${c.grid_name}`;
       }
 
@@ -552,7 +506,7 @@
         });
 
         layerScada.clearLayers();
-        const c = CORRIDORS[selectedCorridor];
+        const c = CORRIDOR;
         const [latMin, latMax] = c.lat_range;
         const [lonMin, lonMax] = c.lon_range;
 
@@ -696,7 +650,7 @@
 
       function renderDispatch() {
         if (!rollout) return;
-        const c = CORRIDORS[selectedCorridor];
+        const c = CORRIDOR;
         const f = rollout.frames[stepIdx];
         const t = rollout.target_station;
         const pNow = Math.round(f.p_now[t] * 100);
@@ -755,7 +709,7 @@
 
       function renderSandbox() {
         if (!rollout || !mapSandbox || opMode !== 'sandbox') return;
-        const c = CORRIDORS[selectedCorridor];
+        const c = CORRIDOR;
         const [latMin, latMax] = c.lat_range;
         const [lonMin, lonMax] = c.lon_range;
         const sLat = Number(document.getElementById('latSlider').value);
@@ -828,13 +782,13 @@
         .then(r => r.json())
         .then(data => {
           rollout = data;
-          const c = CORRIDORS[selectedCorridor];
+          const c = CORRIDOR;
           mapScada = L.map('map').setView(c.center, 9);
           layerScada = L.layerGroup().addTo(mapScada);
           mapSandbox = L.map('sandboxMap').setView(c.center, 9);
           layerSandbox = L.layerGroup().addTo(mapSandbox);
           updateTileLayer();
-          selectCorridor(selectedCorridor);
+          initCorridor();
         });
     </script>
   </body>
