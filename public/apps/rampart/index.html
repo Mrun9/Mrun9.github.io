@@ -8,34 +8,37 @@
       :root { --bg: #0b1120; --card: #111a2e; --line: rgba(148,163,184,0.18); --ink: #f8fafc; --muted: #94a3b8; --cyan: #06b6d4; --amber: #f59e0b; --coral: #f43f5e; }
       * { box-sizing: border-box; }
       body { margin: 0; background: var(--bg); color: var(--ink); font-family: Inter, system-ui, sans-serif; line-height: 1.55; }
-      .wrap { max-width: 1180px; margin: 0 auto; padding: 28px 22px 56px; }
-      .nav { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--line); padding-bottom: 16px; margin-bottom: 34px; flex-wrap: wrap; gap: 12px; }
+      .wrap { max-width: 1220px; margin: 0 auto; padding: 28px 22px 56px; }
+      .nav { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--line); padding-bottom: 16px; margin-bottom: 28px; flex-wrap: wrap; gap: 12px; }
       .brand { font-weight: 700; letter-spacing: 0.04em; color: var(--cyan); display: flex; align-items: center; gap: 8px; }
-      .hero { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 28px; align-items: center; }
+      .hero { display: grid; grid-template-columns: 0.86fr 1.14fr; gap: 26px; align-items: start; }
       .eyebrow { font-family: ui-monospace, monospace; font-size: 0.78rem; color: var(--cyan); letter-spacing: 0.08em; margin-bottom: 10px; }
-      h1 { margin: 0 0 12px; font-size: clamp(2rem, 4vw, 2.8rem); line-height: 1.1; letter-spacing: -0.02em; }
+      h1 { margin: 0 0 12px; font-size: clamp(1.95rem, 3.8vw, 2.7rem); line-height: 1.1; letter-spacing: -0.02em; }
       p { color: var(--muted); margin: 0 0 18px; }
-      .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 18px; }
-      .btn { background: transparent; border: 1px solid var(--line); color: var(--ink); border-radius: 999px; padding: 8px 16px; cursor: pointer; font-size: 0.86rem; }
+      .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+      .btn { background: transparent; border: 1px solid var(--line); color: var(--ink); border-radius: 999px; padding: 7px 14px; cursor: pointer; font-size: 0.83rem; }
       .btn.primary { background: var(--cyan); border-color: var(--cyan); color: #082f49; font-weight: 700; border-radius: 8px; }
       .btn.active { border-color: var(--cyan); background: rgba(6,182,212,0.14); color: var(--cyan); }
-      .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+      .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+      .legend { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 0.75rem; color: var(--muted); margin-bottom: 8px; }
+      .legend span { display: inline-flex; align-items: center; gap: 5px; }
+      .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
       .duel { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
-      .duel-box { background: rgba(15, 23, 42, 0.75); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+      .duel-box { background: rgba(15, 23, 42, 0.78); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
       .duel-box.gnn { border-color: rgba(6,182,212,0.45); }
       .duel-box.lstm { border-color: rgba(244,63,94,0.4); }
-      .bench { margin-top: 30px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+      .bench { margin-top: 26px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
       .stat { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
       .stat small { display: block; color: var(--muted); font-size: 0.76rem; }
-      .stat strong { font-size: 1.4rem; color: var(--amber); }
-      @media (max-width: 840px) { .hero, .duel, .bench { grid-template-columns: 1fr; } }
+      .stat strong { font-size: 1.38rem; color: var(--amber); }
+      @media (max-width: 880px) { .hero, .duel, .bench { grid-template-columns: 1fr; } }
     </style>
   </head>
   <body>
     <div class="wrap">
       <nav class="nav">
         <span class="brand">● RAMPART · MeshGraphNet Grid Dispatch</span>
-        <span style="font-size:0.82rem;color:var(--muted);">137 Solar Stations · 685 k-NN Edges · UF HiPerGator A100</span>
+        <span style="font-size:0.82rem;color:var(--muted);">Real 137-Station Topology · 685 Directed k-NN Edges · UF HiPerGator A100</span>
       </nav>
 
       <section class="hero">
@@ -43,22 +46,39 @@
           <div class="eyebrow">01 / SPATIAL ADVECTION FORECASTING</div>
           <h1>See the cloud front 27.8 minutes before it hits.</h1>
           <p>
-            Isolated single-station LSTMs trigger 50.9% false alarms or warn only after a cloud is already overhead.
-            RAMPART passes messages across neighboring stations on a directed k-NN graph to predict incoming solar ramps early.
+            Unlike flat grid demos, this is the real 137-station irregular spatial mesh (685 k=5 directed edges).
+            Pick a storm trajectory below and watch billowing convective clouds cross upwind solar farms while GNN
+            messages propagate ahead of the wind vector.
           </p>
+
           <div class="controls">
             <button type="button" class="btn primary" id="playBtn" onclick="togglePlay()">Play Storm Front →</button>
-            <button type="button" class="btn active" onclick="setPos(42)">Mid-Advection</button>
-            <button type="button" class="btn" onclick="setPos(78)">Target Impact</button>
+            <button type="button" class="btn active" id="mode-swne" onclick="setStormMode('swne', this)">SW → NE Squall</button>
+            <button type="button" class="btn" id="mode-nwse" onclick="setStormMode('nwse', this)">NW → SE Front</button>
+            <button type="button" class="btn" id="mode-cumulus" onclick="setStormMode('cumulus', this)">Scattered Cumulus</button>
           </div>
-          <label style="display:block;font-size:0.82rem;color:var(--muted);">
-            Scrub Cloud Front Position (<span id="pctLabel">42</span>%)
-            <input id="slider" type="range" min="8" max="92" value="42" oninput="stopAndSet(this.value)" style="width:100%;margin-top:6px;accent-color:#06b6d4;" />
+
+          <label style="display:block;font-size:0.82rem;color:var(--muted);margin-bottom:14px;">
+            Scrub Storm Advection (<span id="pctLabel">42</span>%)
+            <input id="slider" type="range" min="5" max="95" value="42" oninput="stopAndSet(this.value)" style="width:100%;margin-top:6px;accent-color:#06b6d4;" />
           </label>
+
+          <div class="card" style="padding:12px 14px;">
+            <div style="font-size:0.78rem;color:var(--cyan);font-family:ui-monospace,monospace;margin-bottom:4px;">
+              TARGET SUBSTATION FORECAST TRACE
+            </div>
+            <svg id="sparkSvg" viewBox="0 0 360 88" style="width:100%;height:auto;display:block;"></svg>
+          </div>
         </div>
 
         <div class="card">
-          <svg id="gridSvg" viewBox="0 0 480 250" style="width:100%;height:auto;display:block;"></svg>
+          <div class="legend">
+            <span><i class="dot" style="background:#f59e0b;"></i> Clear Sky (&gt;75%)</span>
+            <span><i class="dot" style="background:#06b6d4;"></i> Edge Ramp (&amp; GNN Signal)</span>
+            <span><i class="dot" style="background:#f43f5e;"></i> Cloud Shadow (&lt;45%)</span>
+            <span><i class="dot" style="background:#ffffff;border:2px solid #06b6d4;"></i> Target Substation</span>
+          </div>
+          <svg id="gridSvg" viewBox="0 0 580 340" style="width:100%;height:auto;display:block;border-radius:8px;background:radial-gradient(circle at 50% 45%, #13203b 0%, #0b1120 100%);"></svg>
           <div class="duel">
             <div class="duel-box lstm">
               <strong style="color:var(--coral);font-size:0.85rem;">● Single-Station LSTM</strong>
@@ -81,73 +101,170 @@
     </div>
 
     <script>
+      let mesh = { nodes: [], edges: [] };
+      let targetIdx = 0;
       let progress = 42, playing = false, timer = null;
+      let stormMode = 'swne';
 
       function togglePlay() {
         playing = !playing;
         document.getElementById('playBtn').textContent = playing ? 'Pause Storm' : 'Play Storm Front →';
         if (playing) {
           timer = setInterval(() => {
-            progress = progress >= 92 ? 10 : progress + 2.5;
+            progress = progress >= 95 ? 5 : progress + 2;
             document.getElementById('slider').value = progress;
             render();
-          }, 150);
+          }, 130);
         } else {
           clearInterval(timer);
         }
       }
-      function stopAndSet(v) { if (playing) togglePlay(); setPos(Number(v)); }
-      function setPos(v) { progress = v; document.getElementById('slider').value = v; render(); }
+      function stopAndSet(v) { if (playing) togglePlay(); progress = Number(v); render(); }
+      function setStormMode(mode, btn) {
+        stormMode = mode;
+        ['swne', 'nwse', 'cumulus'].forEach(m => document.getElementById('mode-' + m).classList.remove('active'));
+        btn.classList.add('active');
+        render();
+      }
+
+      // Organic billowing cloud SVG group centered at (cx, cy) scaled by s, rotated by deg
+      function cloudMarkup(cx, cy, s, deg, label) {
+        return `
+          <g transform="translate(${cx},${cy}) rotate(${deg}) scale(${s})">
+            <path d="M-86,26 C-110,26 -124,8 -118,-12 C-114,-28 -96,-36 -80,-32 C-74,-58 -48,-72 -22,-64 C-8,-86 28,-88 46,-66 C68,-74 96,-60 100,-34 C122,-28 130,-2 116,18 C108,30 92,34 74,30 C58,42 32,42 16,32 C-4,44 -34,42 -50,30 C-64,34 -76,32 -86,26 Z"
+                  fill="url(#cloudGrad)" stroke="rgba(203,213,225,0.45)" stroke-width="1.6"/>
+            <path d="M-54,10 C-66,10 -74,0 -70,-12 C-62,-28 -40,-34 -24,-24 C-12,-42 18,-42 32,-24 C50,-28 68,-14 66,4 C64,18 46,24 28,18 C10,26 -18,24 -32,14 Z"
+                  fill="rgba(148,163,184,0.22)"/>
+            ${label ? `<text x="0" y="-4" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="600" style="text-shadow:0 1px 4px #000">${label}</text>` : ''}
+          </g>
+        `;
+      }
+
+      function getCloudCells(p) {
+        const t = p / 100;
+        if (stormMode === 'nwse') {
+          return [{ cx: 70 + t * 440, cy: 55 + t * 220, rx: 115, ry: 72, s: 1.05, deg: 24, label: 'NW→SE Cold Front' }];
+        }
+        if (stormMode === 'cumulus') {
+          return [
+            { cx: 55 + t * 450, cy: 105 + Math.sin(t * 4) * 20, rx: 74, ry: 52, s: 0.72, deg: -8, label: 'Cell A' },
+            { cx: -20 + t * 470, cy: 235 - Math.cos(t * 3) * 18, rx: 78, ry: 54, s: 0.76, deg: 6, label: 'Cell B' },
+            { cx: 135 + t * 400, cy: 175 + Math.sin(t * 5) * 15, rx: 68, ry: 48, s: 0.66, deg: -12, label: 'Cell C' },
+          ];
+        }
+        // Default SW -> NE diagonal squall
+        return [{ cx: 65 + t * 450, cy: 275 - t * 215, rx: 122, ry: 74, s: 1.08, deg: -26, label: 'SW→NE Squall' }];
+      }
+
+      function stationAttenuation(px, py, cells) {
+        let minFactor = 0.96;
+        cells.forEach(c => {
+          const rad = (-c.deg * Math.PI) / 180;
+          const dx = px - c.cx, dy = py - c.cy;
+          const u = dx * Math.cos(rad) - dy * Math.sin(rad);
+          const v = dx * Math.sin(rad) + dy * Math.cos(rad);
+          const dist2 = (u * u) / (c.rx * c.rx) + (v * v) / (c.ry * c.ry);
+          const shadow = Math.exp(-dist2 * 1.15) * 0.74;
+          minFactor = Math.min(minFactor, Math.max(0.16, 0.96 - shadow));
+        });
+        return minFactor;
+      }
 
       function render() {
+        if (!mesh.nodes.length) return;
         document.getElementById('pctLabel').textContent = Math.round(progress);
-        const cloudX = -0.15 + (progress / 100) * 1.3;
-        const cols = 5, rows = 4, stations = [];
-        for (let r = 0; r < rows; r++) {
-          for (let c = 0; c < cols; c++) {
-            const x = c / (cols - 1), y = r / (rows - 1);
-            const d = Math.abs(x - cloudX);
-            const kw = Math.max(0.16, 0.94 - Math.exp(-(d * d) / 0.028) * 0.72);
-            stations.push({ id: `S${r * cols + c + 1}`, r, c, x, y, kw, target: r === 1 && c === 4 });
-          }
-        }
-        const upstream = stations.filter(s => s.c === 2 || s.c === 3);
-        const upAvg = upstream.reduce((a, s) => a + s.kw, 0) / upstream.length;
-        const target = stations.find(s => s.target);
-        const gnnRisk = Math.min(0.99, Math.max(0.05, (0.94 - upAvg) * 1.5));
-        const gnnAlert = gnnRisk >= 0.42;
+        const cells = getCloudCells(progress);
 
-        const svg = document.getElementById('gridSvg');
-        const cxCloud = 50 + cloudX * 380;
-        let edges = '';
-        stations.forEach(s => {
-          stations.filter(n => n.c === s.c + 1 && Math.abs(n.r - s.r) <= 1).forEach(n => {
-            const active = gnnAlert && s.c >= 2;
-            edges += `<line x1="${55 + s.x * 370}" y1="${38 + s.y * 165}" x2="${55 + n.x * 370}" y2="${38 + n.y * 165}" stroke="${active ? '#06b6d4' : '#334155'}" stroke-width="${active ? 2.2 : 1}"/>`;
-          });
+        const pts = mesh.nodes.map(([nx, ny], idx) => {
+          const px = 44 + nx * 492;
+          const py = 296 - ny * 252;
+          const kw = stationAttenuation(px, py, cells);
+          return { idx, px, py, kw, isTarget: idx === targetIdx };
         });
-        let nodes = stations.map(s => {
-          const cx = 55 + s.x * 370, cy = 38 + s.y * 165;
-          const fill = s.kw > 0.7 ? '#f59e0b' : s.kw > 0.45 ? '#06b6d4' : '#f43f5e';
-          return `<circle cx="${cx}" cy="${cy}" r="${s.target ? 15 : 10}" fill="${fill}" stroke="${s.target ? '#fff' : '#0b1120'}" stroke-width="${s.target ? 2.5 : 1.5}"/>` +
-            `<text x="${cx}" y="${cy + 3}" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0b1120">${Math.round(s.kw * 100)}%</text>` +
-            (s.target ? `<text x="${cx}" y="${cy + 27}" text-anchor="middle" font-size="9" font-weight="700" fill="#06b6d4">TARGET</text>` : '');
+
+        // Compute neighbors of target within 2 hops (upstream spatial awareness)
+        const oneHop = new Set(mesh.edges.filter(([, r]) => r === targetIdx).map(([s]) => s));
+        const twoHop = new Set();
+        mesh.edges.forEach(([s, r]) => { if (oneHop.has(r)) twoHop.add(s); });
+        const upwindNodes = [...oneHop, ...twoHop];
+        const upwindDrop = upwindNodes.filter(i => pts[i].kw < 0.72).length;
+        const target = pts[targetIdx];
+        const gnnRisk = Math.min(0.98, Math.max(0.06, (upwindDrop / Math.max(1, upwindNodes.length)) * 1.35 + (target.kw < 0.75 ? 0.35 : 0)));
+        const gnnAlert = gnnRisk >= 0.34;
+
+        // Draw edges
+        const baseEdges = [];
+        const activeEdges = [];
+        mesh.edges.forEach(([s, r]) => {
+          const a = pts[s], b = pts[r];
+          const isHot = a.kw < 0.72 && (r === targetIdx || oneHop.has(r));
+          const line = `<line x1="${a.px.toFixed(1)}" y1="${a.py.toFixed(1)}" x2="${b.px.toFixed(1)}" y2="${b.py.toFixed(1)}" stroke="${isHot ? '#06b6d4' : 'rgba(148,163,184,0.16)'}" stroke-width="${isHot ? 1.8 : 0.8}"/>`;
+          if (isHot) activeEdges.push(line);
+          else baseEdges.push(line);
+        });
+
+        const nodesSvg = pts.map(p => {
+          const fill = p.kw > 0.74 ? '#f59e0b' : p.kw > 0.45 ? '#06b6d4' : '#f43f5e';
+          const r = p.isTarget ? 9.5 : 4.2;
+          return `<circle cx="${p.px.toFixed(1)}" cy="${p.py.toFixed(1)}" r="${r}" fill="${fill}" stroke="${p.isTarget ? '#ffffff' : 'rgba(11,17,32,0.85)'}" stroke-width="${p.isTarget ? 2.4 : 0.9}"/>` +
+            (p.isTarget ? `<circle cx="${p.px.toFixed(1)}" cy="${p.py.toFixed(1)}" r="15" fill="none" stroke="#06b6d4" stroke-width="1.5" stroke-dasharray="3 3"/><text x="${p.px.toFixed(1)}" y="${(p.py - 18).toFixed(1)}" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700">TARGET (${Math.round(p.kw * 100)}%)</text>` : '');
         }).join('');
 
-        svg.innerHTML = edges +
-          `<ellipse cx="${cxCloud}" cy="120" rx="58" ry="102" fill="rgba(148,163,184,0.28)"/>` +
-          `<text x="${cxCloud}" y="22" text-anchor="middle" fill="#cbd5e1" font-size="10">Cloud Squall</text>` +
-          nodes;
+        const cloudsSvg = cells.map(c => cloudMarkup(c.cx, c.cy, c.s, c.deg, c.label)).join('');
+
+        document.getElementById('gridSvg').innerHTML = `
+          <defs>
+            <radialGradient id="cloudGrad" cx="45%" cy="35%" r="65%">
+              <stop offset="0%" stop-color="rgba(226,232,240,0.48)"/>
+              <stop offset="65%" stop-color="rgba(100,116,139,0.42)"/>
+              <stop offset="100%" stop-color="rgba(51,65,85,0.28)"/>
+            </radialGradient>
+          </defs>
+          ${baseEdges.join('')}
+          ${activeEdges.join('')}
+          ${cloudsSvg}
+          ${nodesSvg}
+        `;
+
+        // Sparkline showing LSTM vs RAMPART forecast around current progress
+        const sparkPts = [];
+        for (let k = 0; k <= 12; k++) {
+          const sampleP = Math.max(5, Math.min(95, (k / 12) * 90 + 5));
+          const cSample = getCloudCells(sampleP);
+          const val = stationAttenuation(target.px, target.py, cSample);
+          sparkPts.push({ x: 18 + (k / 12) * 324, y: 74 - val * 58 });
+        }
+        const curX = 18 + ((progress - 5) / 90) * 324;
+        const leadX = Math.min(342, curX + 44);
+        document.getElementById('sparkSvg').innerHTML = `
+          <polyline fill="none" stroke="#f59e0b" stroke-width="2" points="${sparkPts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ')}"/>
+          <line x1="${curX.toFixed(1)}" y1="8" x2="${curX.toFixed(1)}" y2="76" stroke="#f43f5e" stroke-width="1.5" stroke-dasharray="3 3"/>
+          <line x1="${leadX.toFixed(1)}" y1="8" x2="${leadX.toFixed(1)}" y2="76" stroke="#06b6d4" stroke-width="1.8"/>
+          <text x="${Math.min(300, curX + 4)}" y="16" fill="#06b6d4" font-size="9" font-weight="600">GNN +27.8m lookahead</text>
+        `;
 
         document.getElementById('gnnMsg').textContent = gnnAlert && target.kw > 0.68
-          ? `EARLY ALERT (${Math.round(gnnRisk * 100)}% risk): Upstream drop detected — 27.8 min lead time.`
-          : gnnAlert ? `Cloud reached Target (${Math.round(target.kw * 100)}% MW) — reserves pre-staged.` : 'Steady clear-sky irradiance across k-NN graph.';
+          ? `EARLY ALERT (${Math.round(gnnRisk * 100)}% risk): ${upwindDrop} upwind k-NN stations dropped — 27.8 min lead time.`
+          : gnnAlert ? `Cloud reached Target (${Math.round(target.kw * 100)}% MW) — battery reserves already staged.` : 'Monitoring steady solar output across 685 directed k-NN edges.';
 
         document.getElementById('lstmMsg').textContent = target.kw <= 0.68
-          ? 'TOO LATE: Triggered only after cloud covered local site.'
-          : 'Blind to upstream stations (50.92% baseline false-alarm rate).';
+          ? `TOO LATE: Triggered only after target fell to ${Math.round(target.kw * 100)}% MW.`
+          : 'Blind to upstream cloud advection (50.92% baseline false-alarm rate).';
       }
-      render();
+
+      fetch('./mesh.json')
+        .then(r => r.json())
+        .then(data => {
+          mesh = data;
+          // Pick a well-connected station in the eastern/northeastern region (x ~ 0.72, y ~ 0.68)
+          let bestIdx = 0, bestDist = 999;
+          mesh.nodes.forEach(([x, y], i) => {
+            const d = Math.hypot(x - 0.72, y - 0.68);
+            if (d < bestDist) { bestDist = d; bestIdx = i; }
+          });
+          targetIdx = bestIdx;
+          render();
+        });
     </script>
   </body>
 </html>
